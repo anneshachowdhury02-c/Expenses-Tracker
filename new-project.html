@@ -1,0 +1,1990 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- This tells the browser that we are using modern HTML -->
+    <meta charset="UTF-8">
+
+    <!-- This makes the website work properly on mobile and computer -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- This is the name shown on the browser tab -->
+    <title>New Project</title>
+
+    <!-- This gives the website a beautiful professional font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+
+    <style>
+
+        /* =========================================================
+           BASIC SETTINGS
+           ========================================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            /* Beautiful colorful background */
+            background:
+                radial-gradient(circle at 10% 10%,
+                rgba(99, 102, 241, 0.25),
+                transparent 30%),
+
+                radial-gradient(circle at 90% 20%,
+                rgba(14, 165, 233, 0.25),
+                transparent 30%),
+
+                radial-gradient(circle at 80% 90%,
+                rgba(168, 85, 247, 0.20),
+                transparent 30%),
+
+                linear-gradient(135deg,
+                #eef2ff,
+                #fdf4ff,
+                #ecfeff);
+
+            min-height: 100vh;
+
+            font-family: "Poppins", sans-serif;
+
+            color: #1e293b;
+
+            padding: 30px 15px;
+        }
+
+
+        /* =========================================================
+           MAIN CONTAINER
+           ========================================================= */
+
+        .container {
+
+            max-width: 1250px;
+
+            width: 100%;
+
+            margin: auto;
+
+            background: rgba(255, 255, 255, 0.94);
+
+            border-radius: 28px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 25px 70px rgba(15, 23, 42, 0.18);
+
+            border: 1px solid rgba(255, 255, 255, 0.9);
+        }
+
+
+        /* =========================================================
+           HEADER
+           ========================================================= */
+
+        .header {
+
+            position: relative;
+
+            overflow: hidden;
+
+            padding: 38px 45px;
+
+            color: white;
+
+            background:
+                linear-gradient(135deg,
+                #4338ca,
+                #7c3aed,
+                #0891b2);
+        }
+
+
+        /* Decorative circle */
+
+        .header::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 250px;
+
+            height: 250px;
+
+            border-radius: 50%;
+
+            background: rgba(255,255,255,0.10);
+
+            right: -70px;
+
+            top: -120px;
+        }
+
+
+        .header::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 170px;
+
+            height: 170px;
+
+            border-radius: 50%;
+
+            background: rgba(255,255,255,0.08);
+
+            left: -60px;
+
+            bottom: -100px;
+        }
+
+
+        .header-content {
+
+            position: relative;
+
+            z-index: 2;
+        }
+
+
+        .header h1 {
+
+            font-size: 34px;
+
+            font-weight: 800;
+
+            margin-bottom: 8px;
+        }
+
+
+        .header p {
+
+            font-size: 14px;
+
+            opacity: 0.92;
+
+            max-width: 750px;
+        }
+
+
+        /* =========================================================
+           PROJECT ID TOP AREA
+           ========================================================= */
+
+        .project-info-bar {
+
+            padding: 20px 40px;
+
+            background: #f8fafc;
+
+            border-bottom: 1px solid #e2e8f0;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 20px;
+        }
+
+
+        .project-id-display {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+        }
+
+
+        .id-icon {
+
+            width: 45px;
+
+            height: 45px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 13px;
+
+            color: white;
+
+            background:
+                linear-gradient(135deg,
+                #6366f1,
+                #06b6d4);
+
+            font-size: 20px;
+
+            box-shadow:
+                0 5px 0 #4338ca;
+        }
+
+
+        .id-label {
+
+            font-size: 11px;
+
+            color: #64748b;
+        }
+
+
+        .id-value {
+
+            font-size: 16px;
+
+            font-weight: 700;
+
+            color: #312e81;
+        }
+
+
+        /* =========================================================
+           PROGRESS BAR
+           ========================================================= */
+
+        .progress-area {
+
+            padding: 25px 40px 10px;
+        }
+
+
+        .progress-title {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            margin-bottom: 10px;
+
+            font-size: 12px;
+
+            color: #64748b;
+        }
+
+
+        .progress-track {
+
+            height: 9px;
+
+            width: 100%;
+
+            background: #e2e8f0;
+
+            border-radius: 20px;
+
+            overflow: hidden;
+        }
+
+
+        .progress-fill {
+
+            height: 100%;
+
+            width: 12.5%;
+
+            border-radius: 20px;
+
+            background:
+                linear-gradient(90deg,
+                #4f46e5,
+                #7c3aed,
+                #06b6d4);
+
+            transition: 0.4s;
+        }
+
+
+        /* =========================================================
+           MAIN CONTENT
+           ========================================================= */
+
+        .content {
+
+            padding: 25px 40px 40px;
+        }
+
+
+        /* =========================================================
+           SECTION TITLE
+           ========================================================= */
+
+        .section-title {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .title-icon {
+
+            width: 42px;
+
+            height: 42px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 12px;
+
+            background:
+                linear-gradient(135deg,
+                #6366f1,
+                #8b5cf6);
+
+            color: white;
+
+            font-size: 19px;
+
+            box-shadow:
+                0 5px 0 #4338ca;
+        }
+
+
+        .section-title h2 {
+
+            font-size: 21px;
+
+            color: #1e293b;
+        }
+
+
+        .section-title p {
+
+            font-size: 12px;
+
+            color: #64748b;
+        }
+
+
+        /* =========================================================
+           STEP CARDS
+           ========================================================= */
+
+        .steps {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            gap: 18px;
+        }
+
+
+        .step-card {
+
+            position: relative;
+
+            background: white;
+
+            border: 1px solid #e2e8f0;
+
+            border-radius: 18px;
+
+            padding: 22px;
+
+            min-height: 150px;
+
+            box-shadow:
+                0 8px 22px rgba(15, 23, 42, 0.07);
+
+            transition: 0.25s;
+
+            overflow: hidden;
+        }
+
+
+        .step-card:hover {
+
+            transform: translateY(-5px);
+
+            box-shadow:
+                0 15px 35px rgba(15, 23, 42, 0.12);
+
+            border-color: #c7d2fe;
+        }
+
+
+        .step-number {
+
+            position: absolute;
+
+            right: 18px;
+
+            top: 15px;
+
+            font-size: 42px;
+
+            font-weight: 800;
+
+            color: #eef2ff;
+        }
+
+
+        .step-icon {
+
+            width: 45px;
+
+            height: 45px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 13px;
+
+            background:
+                linear-gradient(135deg,
+                #eef2ff,
+                #e0f2fe);
+
+            font-size: 20px;
+
+            margin-bottom: 13px;
+        }
+
+
+        .step-card h3 {
+
+            font-size: 15px;
+
+            color: #1e293b;
+
+            margin-bottom: 5px;
+        }
+
+
+        .step-card p {
+
+            font-size: 11px;
+
+            color: #64748b;
+
+            line-height: 1.6;
+
+            padding-right: 20px;
+        }
+
+
+        /* =========================================================
+           FIRST STEP ACTIVE
+           ========================================================= */
+
+        .step-card.active {
+
+            border: 2px solid #6366f1;
+
+            background:
+                linear-gradient(135deg,
+                #ffffff,
+                #f5f3ff);
+        }
+
+
+        .step-card.active .step-icon {
+
+            background:
+                linear-gradient(135deg,
+                #6366f1,
+                #8b5cf6);
+
+            color: white;
+        }
+
+
+        /* =========================================================
+           QUICK PROJECT FORM
+           ========================================================= */
+
+        .project-form {
+
+            margin-top: 30px;
+
+            background:
+                linear-gradient(135deg,
+                #f8fafc,
+                #eef2ff);
+
+            border: 1px solid #dbeafe;
+
+            border-radius: 20px;
+
+            padding: 25px;
+        }
+
+
+        .form-heading {
+
+            font-size: 16px;
+
+            font-weight: 700;
+
+            color: #312e81;
+
+            margin-bottom: 20px;
+        }
+
+
+        .form-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            gap: 18px;
+        }
+
+
+        .input-group label {
+
+            display: block;
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            color: #334155;
+
+            margin-bottom: 7px;
+        }
+
+
+        .required {
+
+            color: #ef4444;
+        }
+
+
+        .input-group input,
+        .input-group select {
+
+            width: 100%;
+
+            height: 47px;
+
+            border: 1.5px solid #cbd5e1;
+
+            border-radius: 11px;
+
+            padding: 0 14px;
+
+            background: white;
+
+            outline: none;
+
+            font-family: "Poppins", sans-serif;
+
+            font-size: 12px;
+
+            color: #1e293b;
+
+            transition: 0.25s;
+        }
+
+
+        .input-group input::placeholder {
+
+            color: #94a3b8;
+        }
+
+
+        .input-group input:focus,
+        .input-group select:focus {
+
+            border-color: #6366f1;
+
+            box-shadow:
+                0 0 0 4px rgba(99,102,241,0.10);
+        }
+
+
+        .full-width {
+
+            grid-column: 1 / -1;
+        }
+
+
+        /* =========================================================
+           CALCULATION PREVIEW
+           ========================================================= */
+
+        .calculation-section {
+
+            margin-top: 30px;
+        }
+
+
+        .calculation-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 15px;
+        }
+
+
+        .calculation-card {
+
+            padding: 20px;
+
+            border-radius: 17px;
+
+            background: white;
+
+            border: 1px solid #e2e8f0;
+
+            box-shadow:
+                0 7px 20px rgba(15,23,42,0.06);
+        }
+
+
+        .calculation-card .small-title {
+
+            font-size: 10px;
+
+            color: #64748b;
+
+            margin-bottom: 8px;
+        }
+
+
+        .calculation-card .amount {
+
+            font-size: 20px;
+
+            font-weight: 800;
+
+            color: #312e81;
+        }
+
+
+        .calculation-card .subtext {
+
+            font-size: 10px;
+
+            color: #94a3b8;
+
+            margin-top: 4px;
+        }
+
+
+        /* =========================================================
+           BUTTON AREA
+           ========================================================= */
+
+        .button-area {
+
+            margin-top: 30px;
+
+            display: flex;
+
+            justify-content: flex-end;
+
+            gap: 15px;
+        }
+
+
+        .btn {
+
+            height: 51px;
+
+            min-width: 155px;
+
+            border: none;
+
+            border-radius: 13px;
+
+            padding: 0 22px;
+
+            font-family: "Poppins", sans-serif;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            color: white;
+
+            cursor: pointer;
+
+            transition: 0.15s;
+        }
+
+
+        /* 3D clear button */
+
+        .btn-clear {
+
+            background:
+                linear-gradient(135deg,
+                #64748b,
+                #475569);
+
+            box-shadow:
+                0 5px 0 #334155;
+        }
+
+
+        /* 3D start button */
+
+        .btn-start {
+
+            background:
+                linear-gradient(135deg,
+                #4f46e5,
+                #7c3aed,
+                #0891b2);
+
+            box-shadow:
+                0 5px 0 #3730a3;
+        }
+
+
+        .btn:hover {
+
+            transform: translateY(-2px);
+
+            filter: brightness(1.07);
+        }
+
+
+        .btn:active {
+
+            transform: translateY(4px);
+
+            box-shadow:
+                0 1px 0 #334155;
+        }
+
+
+        /* =========================================================
+           MESSAGE
+           ========================================================= */
+
+        .message {
+
+            display: none;
+
+            margin-top: 20px;
+
+            padding: 14px 18px;
+
+            border-radius: 12px;
+
+            font-size: 12px;
+
+            font-weight: 500;
+        }
+
+
+        .success {
+
+            color: #047857;
+
+            background: #ecfdf5;
+
+            border: 1px solid #a7f3d0;
+        }
+
+
+        .error {
+
+            color: #b91c1c;
+
+            background: #fef2f2;
+
+            border: 1px solid #fecaca;
+        }
+
+
+        /* =========================================================
+           FOOTER
+           ========================================================= */
+
+        .footer {
+
+            text-align: center;
+
+            padding: 0 30px 25px;
+
+            color: #94a3b8;
+
+            font-size: 10px;
+        }
+
+
+        /* =========================================================
+           RESPONSIVE DESIGN
+           ========================================================= */
+
+        @media (max-width: 850px) {
+
+            .steps {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .calculation-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+
+            .form-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .full-width {
+
+                grid-column: auto;
+            }
+
+
+            .header {
+
+                padding: 30px 25px;
+            }
+
+
+            .content {
+
+                padding: 25px 20px;
+            }
+
+
+            .project-info-bar {
+
+                padding: 18px 20px;
+            }
+
+
+            .progress-area {
+
+                padding: 20px;
+            }
+        }
+
+
+        @media (max-width: 550px) {
+
+            .calculation-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .button-area {
+
+                flex-direction: column;
+            }
+
+
+            .btn {
+
+                width: 100%;
+            }
+
+
+            .header h1 {
+
+                font-size: 26px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================================
+         MAIN APPLICATION
+         ========================================================= -->
+
+    <div class="container">
+
+
+        <!-- =====================================================
+             HEADER
+             ===================================================== -->
+
+        <div class="header">
+
+            <div class="header-content">
+
+                <h1>New Project</h1>
+
+                <p>
+                    Start a new project by entering client,
+                    project, team, expense and pricing information.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             PROJECT ID INFORMATION
+             ===================================================== -->
+
+        <div class="project-info-bar">
+
+            <div class="project-id-display">
+
+                <div class="id-icon">
+                    📁
+                </div>
+
+                <div>
+
+                    <div class="id-label">
+                        New Project ID
+                    </div>
+
+                    <div
+                        class="id-value"
+                        id="projectId">
+
+                        PRJ-NEW
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div>
+
+                <button
+                    class="btn btn-start"
+                    style="height:43px; min-width:140px;"
+                    onclick="generateProjectID()">
+
+                    Generate Project ID
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             PROGRESS BAR
+             ===================================================== -->
+
+        <div class="progress-area">
+
+            <div class="progress-title">
+
+                <span>
+                    Project Creation Progress
+                </span>
+
+                <span id="progressText">
+                    1 of 8
+                </span>
+
+            </div>
+
+
+            <div class="progress-track">
+
+                <div
+                    class="progress-fill"
+                    id="progressFill">
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             MAIN CONTENT
+             ===================================================== -->
+
+        <div class="content">
+
+
+            <!-- =================================================
+                 PROCESS TITLE
+                 ================================================= -->
+
+            <div class="section-title">
+
+                <div class="title-icon">
+                    🚀
+                </div>
+
+                <div>
+
+                    <h2>Project Creation Process</h2>
+
+                    <p>
+                        Complete the following steps to calculate
+                        the complete project price.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 PROJECT STEPS
+                 ================================================= -->
+
+            <div class="steps">
+
+
+                <!-- STEP 1 -->
+
+                <div class="step-card active">
+
+                    <div class="step-number">
+                        01
+                    </div>
+
+                    <div class="step-icon">
+                        👤
+                    </div>
+
+                    <h3>
+                        Client Information
+                    </h3>
+
+                    <p>
+                        Enter client name, client type,
+                        status and country information.
+                    </p>
+
+                </div>
+
+
+                <!-- STEP 2 -->
+
+                <div class="step-card">
+
+                    <div class="step-number">
+                        02
+                    </div>
+
+                    <div class="step-icon">
+                        📋
+                    </div>
+
+                    <h3>
+                        Project Information
+                    </h3>
+
+                    <p>
+                        Enter project name, project type,
+                        priority, dates and budget.
+                    </p>
+
+                </div>
+
+
+                <!-- STEP 3 -->
+
+                <div class="step-card">
+
+                    <div class="step-number">
+                        03
+                    </div>
+
+                    <div class="step-icon">
+                        👨‍💼
+                    </div>
+
+                    <h3>
+                        Assign Project Manager
+                    </h3>
+
+                    <p>
+                        Select or assign a project manager
+                        responsible for the project.
+                    </p>
+
+                </div>
+
+
+                <!-- STEP 4 -->
+
+                <div class="step-card">
+
+                    <div class="step-number">
+                        04
+                    </div>
+
+                    <div class="step-icon">
+                        👥
+                    </div>
+
+                    <h3>
+                        Add Team Members
+                    </h3>
+
+                    <p>
+                        Add developers, designers, testers
+                        and other project team members.
+                    </p>
+
+                </div>
+
+
+                <!-- STEP 5 -->
+
+                <div class="step-card">
+
+                    <div class="step-number">
+                        05
+                    </div>
+
+                    <div class="step-icon">
+                        💳
+                    </div>
+
+                    <h3>
+                        Add Project Expenses
+                    </h3>
+
+                    <p>
+                        Add development, marketing,
+                        travel and other project expenses.
+                    </p>
+
+                </div>
+
+
+                <!-- STEP 6 -->
+
+                <div class="step-card">
+
+                    <div class="step-number">
+                        06
+                    </div>
+
+                    <div class="step-icon">
+                        🧮
+                    </div>
+
+                    <h3>
+                        Calculate Project Cost
+                    </h3>
+
+                    <p>
+                        Calculate team cost and additional
+                        expenses to find total project cost.
+                    </p>
+
+                </div>
+
+
+                <!-- STEP 7 -->
+
+                <div class="step-card">
+
+                    <div class="step-number">
+                        07
+                    </div>
+
+                    <div class="step-icon">
+                        💰
+                    </div>
+
+                    <h3>
+                        Calculate Final Price
+                    </h3>
+
+                    <p>
+                        Calculate the final price using the
+                        project cost and selected pricing method.
+                    </p>
+
+                </div>
+
+
+                <!-- STEP 8 -->
+
+                <div class="step-card">
+
+                    <div class="step-number">
+                        08
+                    </div>
+
+                    <div class="step-icon">
+                        📊
+                    </div>
+
+                    <h3>
+                        Compare & Generate Report
+                    </h3>
+
+                    <p>
+                        Compare final price with client budget
+                        and generate the project report.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 BASIC PROJECT FORM
+                 ================================================= -->
+
+            <div class="project-form">
+
+
+                <div class="form-heading">
+                    ✨ Start Project
+                </div>
+
+
+                <div class="form-grid">
+
+
+                    <!-- CLIENT NAME -->
+
+                    <div class="input-group">
+
+                        <label for="clientName">
+
+                            Client Name / Company Name
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <input
+                            type="text"
+                            id="clientName"
+                            placeholder="Example: ABC Technologies Pvt. Ltd."
+                        >
+
+                    </div>
+
+
+                    <!-- PROJECT NAME -->
+
+                    <div class="input-group">
+
+                        <label for="projectName">
+
+                            Project Name
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <input
+                            type="text"
+                            id="projectName"
+                            placeholder="Example: E-commerce Website Development"
+                        >
+
+                    </div>
+
+
+                    <!-- PROJECT TYPE -->
+
+                    <div class="input-group">
+
+                        <label for="projectType">
+
+                            Project Type
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <select id="projectType">
+
+                            <option value="">
+                                Select project type
+                            </option>
+
+                            <option>
+                                Website
+                            </option>
+
+                            <option>
+                                Web Application
+                            </option>
+
+                            <option>
+                                Mobile Application
+                            </option>
+
+                            <option>
+                                E-commerce
+                            </option>
+
+                            <option>
+                                Desktop Application
+                            </option>
+
+                            <option>
+                                Software Development
+                            </option>
+
+                            <option>
+                                UI/UX Design
+                            </option>
+
+                            <option>
+                                Graphic Design
+                            </option>
+
+                            <option>
+                                Digital Marketing
+                            </option>
+
+                            <option>
+                                SEO
+                            </option>
+
+                            <option>
+                                Maintenance
+                            </option>
+
+                            <option>
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- PROJECT MANAGER -->
+
+                    <div class="input-group">
+
+                        <label for="projectManager">
+
+                            Project Manager
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <input
+                            type="text"
+                            id="projectManager"
+                            placeholder="Example: Rahul Sharma"
+                        >
+
+                    </div>
+
+
+                    <!-- CLIENT BUDGET -->
+
+                    <div class="input-group">
+
+                        <label for="clientBudget">
+
+                            Client Budget
+
+                        </label>
+
+                        <input
+                            type="number"
+                            id="clientBudget"
+                            min="0"
+                            step="0.01"
+                            placeholder="Example: 150000"
+                        >
+
+                    </div>
+
+
+                    <!-- CURRENCY -->
+
+                    <div class="input-group">
+
+                        <label for="currency">
+
+                            Currency
+
+                        </label>
+
+                        <select id="currency">
+
+                            <option value="INR">
+                                ₹ INR — Indian Rupee
+                            </option>
+
+                            <option value="USD">
+                                $ USD — US Dollar
+                            </option>
+
+                            <option value="EUR">
+                                € EUR — Euro
+                            </option>
+
+                            <option value="GBP">
+                                £ GBP — British Pound
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 CALCULATION PREVIEW
+                 ================================================= -->
+
+            <div class="calculation-section">
+
+
+                <div class="section-title">
+
+                    <div class="title-icon">
+                        🧮
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            Project Calculation Preview
+                        </h2>
+
+                        <p>
+                            These values will be calculated during
+                            the complete New Project process.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="calculation-grid">
+
+
+                    <!-- TEAM COST -->
+
+                    <div class="calculation-card">
+
+                        <div class="small-title">
+                            TEAM COST
+                        </div>
+
+                        <div
+                            class="amount"
+                            id="teamCost">
+
+                            ₹ 0
+
+                        </div>
+
+                        <div class="subtext">
+                            Team member cost
+                        </div>
+
+                    </div>
+
+
+                    <!-- EXPENSE COST -->
+
+                    <div class="calculation-card">
+
+                        <div class="small-title">
+                            PROJECT EXPENSES
+                        </div>
+
+                        <div
+                            class="amount"
+                            id="expenseCost">
+
+                            ₹ 0
+
+                        </div>
+
+                        <div class="subtext">
+                            Additional expenses
+                        </div>
+
+                    </div>
+
+
+                    <!-- TOTAL PROJECT COST -->
+
+                    <div class="calculation-card">
+
+                        <div class="small-title">
+                            PROJECT COST
+                        </div>
+
+                        <div
+                            class="amount"
+                            id="projectCost">
+
+                            ₹ 0
+
+                        </div>
+
+                        <div class="subtext">
+                            Team + Expenses
+                        </div>
+
+                    </div>
+
+
+                    <!-- FINAL PRICE -->
+
+                    <div class="calculation-card">
+
+                        <div class="small-title">
+                            FINAL PRICE
+                        </div>
+
+                        <div
+                            class="amount"
+                            id="finalPrice">
+
+                            ₹ 0
+
+                        </div>
+
+                        <div class="subtext">
+                            Calculated selling price
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 SUCCESS / ERROR MESSAGE
+                 ================================================= -->
+
+            <div
+                id="message"
+                class="message success">
+
+            </div>
+
+
+
+            <!-- =================================================
+                 BUTTONS
+                 ================================================= -->
+
+            <div class="button-area">
+
+
+                <!-- Clear button -->
+
+                <button
+                    type="button"
+                    class="btn btn-clear"
+                    onclick="clearProject()">
+
+                    ↺ Clear
+
+                </button>
+
+
+                <!-- Start button -->
+
+                <button
+                    type="button"
+                    class="btn btn-start"
+                    onclick="startProject()">
+
+                    🚀 Start New Project
+
+                </button>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- =====================================================
+             FOOTER
+             ===================================================== -->
+
+        <div class="footer">
+
+            New Project Window • Project Calculation System
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =========================================================
+         JAVASCRIPT
+         This part makes the buttons and calculations work.
+         ========================================================= -->
+
+    <script>
+
+
+        /* =========================================================
+           GENERATE PROJECT ID
+           This creates a random project ID.
+           ========================================================= */
+
+        function generateProjectID() {
+
+
+            /* Get the current year */
+
+            const year =
+                new Date().getFullYear();
+
+
+            /* Create a random 4 digit number */
+
+            const randomNumber =
+                Math.floor(
+                    1000 + Math.random() * 9000
+                );
+
+
+            /* Create the final ID */
+
+            const newID =
+                "PRJ-" + year + "-" + randomNumber;
+
+
+            /* Show the ID on the page */
+
+            document.getElementById("projectId")
+                .textContent = newID;
+
+        }
+
+
+        /* =========================================================
+           START NEW PROJECT
+           This checks the important fields.
+           ========================================================= */
+
+        function startProject() {
+
+
+            /* Get values from the input boxes */
+
+            const clientName =
+                document.getElementById("clientName")
+                .value
+                .trim();
+
+
+            const projectName =
+                document.getElementById("projectName")
+                .value
+                .trim();
+
+
+            const projectType =
+                document.getElementById("projectType")
+                .value;
+
+
+            const projectManager =
+                document.getElementById("projectManager")
+                .value
+                .trim();
+
+
+            /* Get the message box */
+
+            const message =
+                document.getElementById("message");
+
+
+            /* Check if required information is missing */
+
+            if (
+
+                clientName === "" ||
+
+                projectName === "" ||
+
+                projectType === "" ||
+
+                projectManager === ""
+
+            ) {
+
+
+                /* Show an error */
+
+                message.className =
+                    "message error";
+
+
+                message.textContent =
+                    "Please fill in Client Name, Project Name, Project Type and Project Manager.";
+
+
+                message.style.display =
+                    "block";
+
+
+                /* Scroll to the message */
+
+                message.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
+
+                return;
+            }
+
+
+            /* Show success message */
+
+            message.className =
+                "message success";
+
+
+            message.textContent =
+                "✓ New project started successfully. You can now continue with client, team, expense and pricing calculations.";
+
+
+            message.style.display =
+                "block";
+
+
+            /* Update progress */
+
+            document.getElementById("progressFill")
+                .style.width = "25%";
+
+
+            document.getElementById("progressText")
+                .textContent = "2 of 8";
+
+
+            /* Scroll to message */
+
+            message.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+        }
+
+
+        /* =========================================================
+           CLEAR PROJECT
+           This removes information entered by the user.
+           ========================================================= */
+
+        function clearProject() {
+
+
+            /* Empty client name */
+
+            document.getElementById("clientName")
+                .value = "";
+
+
+            /* Empty project name */
+
+            document.getElementById("projectName")
+                .value = "";
+
+
+            /* Reset project type */
+
+            document.getElementById("projectType")
+                .value = "";
+
+
+            /* Empty project manager */
+
+            document.getElementById("projectManager")
+                .value = "";
+
+
+            /* Empty budget */
+
+            document.getElementById("clientBudget")
+                .value = "";
+
+
+            /* Reset currency */
+
+            document.getElementById("currency")
+                .value = "INR";
+
+
+            /* Reset Project ID */
+
+            document.getElementById("projectId")
+                .textContent = "PRJ-NEW";
+
+
+            /* Reset calculation cards */
+
+            document.getElementById("teamCost")
+                .textContent = "₹ 0";
+
+
+            document.getElementById("expenseCost")
+                .textContent = "₹ 0";
+
+
+            document.getElementById("projectCost")
+                .textContent = "₹ 0";
+
+
+            document.getElementById("finalPrice")
+                .textContent = "₹ 0";
+
+
+            /* Reset progress */
+
+            document.getElementById("progressFill")
+                .style.width = "12.5%";
+
+
+            document.getElementById("progressText")
+                .textContent = "1 of 8";
+
+
+            /* Hide message */
+
+            document.getElementById("message")
+                .style.display = "none";
+
+        }
+
+
+        /* =========================================================
+           CURRENCY CHANGE
+           Change the currency symbol in calculation cards.
+           ========================================================= */
+
+        document.getElementById("currency")
+            .addEventListener("change", function() {
+
+
+                /* Get selected currency */
+
+                const currency =
+                    this.value;
+
+
+                /* Decide which symbol to show */
+
+                let symbol = "₹";
+
+
+                if (currency === "USD") {
+
+                    symbol = "$";
+
+                }
+
+                else if (currency === "EUR") {
+
+                    symbol = "€";
+
+                }
+
+                else if (currency === "GBP") {
+
+                    symbol = "£";
+
+                }
+
+
+                /* Update all calculation values */
+
+                document.getElementById("teamCost")
+                    .textContent = symbol + " 0";
+
+
+                document.getElementById("expenseCost")
+                    .textContent = symbol + " 0";
+
+
+                document.getElementById("projectCost")
+                    .textContent = symbol + " 0";
+
+
+                document.getElementById("finalPrice")
+                    .textContent = symbol + " 0";
+
+            });
+
+
+    </script>
+
+
+</body>
+
+</html>

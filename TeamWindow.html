@@ -1,0 +1,2081 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <!--
+        This makes the website responsive on mobile, tablet and desktop.
+    -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!--
+        This is the title shown on the browser tab.
+    -->
+    <title>Team Management | Expenses Tracker</title>
+
+    <!--
+        Google Font:
+        We are using Poppins because it gives a clean and professional look.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+
+    <style>
+
+        /* =========================================================
+           1. BASIC PAGE SETTINGS
+           ========================================================= */
+
+        /*
+            The * selector applies these settings to every element.
+        */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /*
+            Main body design.
+        */
+        body {
+            font-family: "Poppins", sans-serif;
+
+            /*
+                Beautiful colorful background.
+            */
+            background:
+                radial-gradient(circle at top left, #dbeafe 0%, transparent 35%),
+                radial-gradient(circle at bottom right, #fce7f3 0%, transparent 35%),
+                linear-gradient(135deg, #eef2ff, #f8fafc);
+
+            min-height: 100vh;
+            color: #1e293b;
+        }
+
+
+        /* =========================================================
+           2. MAIN APPLICATION CONTAINER
+           ========================================================= */
+
+        .app-container {
+            width: 94%;
+            max-width: 1250px;
+
+            margin: 35px auto;
+
+            background: rgba(255, 255, 255, 0.94);
+
+            border-radius: 25px;
+
+            box-shadow:
+                0 25px 60px rgba(15, 23, 42, 0.15);
+
+            overflow: hidden;
+        }
+
+
+        /* =========================================================
+           3. HEADER
+           ========================================================= */
+
+        .header {
+            padding: 35px 40px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #312e81,
+                    #4f46e5,
+                    #7c3aed
+                );
+
+            color: white;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            gap: 20px;
+        }
+
+        .brand h1 {
+            font-size: 30px;
+            font-weight: 800;
+
+            letter-spacing: 0.5px;
+        }
+
+        .brand p {
+            margin-top: 7px;
+
+            font-size: 14px;
+
+            opacity: 0.9;
+        }
+
+        .section-number {
+            padding: 10px 18px;
+
+            background: rgba(255, 255, 255, 0.16);
+
+            border: 1px solid rgba(255, 255, 255, 0.25);
+
+            border-radius: 30px;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            white-space: nowrap;
+        }
+
+
+        /* =========================================================
+           4. MAIN CONTENT
+           ========================================================= */
+
+        .content {
+            padding: 40px;
+        }
+
+        .section-title {
+            margin-bottom: 25px;
+        }
+
+        .section-title h2 {
+            font-size: 25px;
+
+            color: #312e81;
+
+            font-weight: 800;
+        }
+
+        .section-title p {
+            margin-top: 7px;
+
+            color: #64748b;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================================================
+           5. FORM CARD
+           ========================================================= */
+
+        .form-card {
+            padding: 30px;
+
+            background: #ffffff;
+
+            border: 1px solid #e2e8f0;
+
+            border-radius: 20px;
+
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
+        }
+
+
+        /* =========================================================
+           6. FORM GRID
+           ========================================================= */
+
+        .form-grid {
+            display: grid;
+
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 22px;
+        }
+
+        .form-group {
+            display: flex;
+
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            margin-bottom: 8px;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            color: #334155;
+        }
+
+        .required {
+            color: #dc2626;
+        }
+
+
+        /* =========================================================
+           7. INPUT / SELECT DESIGN
+           ========================================================= */
+
+        input,
+        select {
+            width: 100%;
+
+            height: 48px;
+
+            padding: 0 15px;
+
+            border: 1.5px solid #cbd5e1;
+
+            border-radius: 12px;
+
+            background: #f8fafc;
+
+            color: #1e293b;
+
+            font-family: "Poppins", sans-serif;
+
+            font-size: 14px;
+
+            outline: none;
+
+            transition: 0.25s;
+        }
+
+        input::placeholder {
+            color: #94a3b8;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #6366f1;
+
+            background: #ffffff;
+
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+        }
+
+
+        /* =========================================================
+           8. CUSTOM CURRENCY SEARCH AREA
+           ========================================================= */
+
+        .currency-wrapper {
+            position: relative;
+        }
+
+        .currency-search {
+            margin-bottom: 8px;
+        }
+
+        .currency-results {
+            position: absolute;
+
+            left: 0;
+            right: 0;
+
+            top: 100%;
+
+            z-index: 100;
+
+            max-height: 220px;
+
+            overflow-y: auto;
+
+            background: white;
+
+            border: 1px solid #cbd5e1;
+
+            border-radius: 12px;
+
+            box-shadow: 0 15px 35px rgba(15, 23, 42, 0.15);
+
+            display: none;
+        }
+
+        .currency-item {
+            padding: 12px 15px;
+
+            cursor: pointer;
+
+            font-size: 13px;
+
+            border-bottom: 1px solid #f1f5f9;
+
+            transition: 0.2s;
+        }
+
+        .currency-item:hover {
+            background: #eef2ff;
+        }
+
+
+        /* =========================================================
+           9. OTHER ROLE INPUT
+           ========================================================= */
+
+        .other-role-box {
+            display: none;
+
+            margin-top: 10px;
+        }
+
+
+        /* =========================================================
+           10. COST INPUT
+           ========================================================= */
+
+        .amount-wrapper {
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+        }
+
+        .currency-symbol {
+            min-width: 58px;
+
+            height: 48px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background: #eef2ff;
+
+            color: #4338ca;
+
+            border-radius: 12px;
+
+            font-weight: 800;
+
+            border: 1px solid #c7d2fe;
+        }
+
+        .amount-wrapper input {
+            flex: 1;
+        }
+
+
+        /* =========================================================
+           11. BUTTON AREA
+           ========================================================= */
+
+        .button-area {
+            display: flex;
+
+            justify-content: flex-end;
+
+            gap: 15px;
+
+            margin-top: 28px;
+        }
+
+        /*
+            Main 3D button design.
+        */
+        .btn {
+            border: none;
+
+            border-radius: 12px;
+
+            padding: 13px 22px;
+
+            font-family: "Poppins", sans-serif;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: 0.15s;
+
+            color: white;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+
+            box-shadow:
+                0 5px 0 #312e81,
+                0 10px 20px rgba(79, 70, 229, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary:active {
+            transform: translateY(4px);
+
+            box-shadow:
+                0 1px 0 #312e81,
+                0 5px 10px rgba(79, 70, 229, 0.2);
+        }
+
+        .btn-secondary {
+            background: #64748b;
+
+            box-shadow:
+                0 5px 0 #475569;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+
+            box-shadow:
+                0 4px 0 #991b1b;
+        }
+
+
+        /* =========================================================
+           12. SUCCESS MESSAGE
+           ========================================================= */
+
+        .success-message {
+            display: none;
+
+            margin-top: 20px;
+
+            padding: 14px 18px;
+
+            border-radius: 12px;
+
+            background: #dcfce7;
+
+            border: 1px solid #86efac;
+
+            color: #166534;
+
+            font-size: 14px;
+
+            font-weight: 600;
+        }
+
+
+        /* =========================================================
+           13. TEAM MEMBER LIST
+           ========================================================= */
+
+        .team-section {
+            margin-top: 35px;
+        }
+
+        .team-header {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 18px;
+        }
+
+        .team-header h3 {
+            font-size: 20px;
+
+            color: #312e81;
+        }
+
+        .member-count {
+            padding: 7px 14px;
+
+            background: #eef2ff;
+
+            color: #4338ca;
+
+            border-radius: 20px;
+
+            font-size: 12px;
+
+            font-weight: 700;
+        }
+
+
+        /* =========================================================
+           14. MEMBER CARD
+           ========================================================= */
+
+        .member-list {
+            display: grid;
+
+            gap: 15px;
+        }
+
+        .member-card {
+            display: grid;
+
+            grid-template-columns: 1.3fr 1fr 1fr 1fr 1fr auto;
+
+            gap: 15px;
+
+            align-items: center;
+
+            padding: 20px;
+
+            background: linear-gradient(
+                135deg,
+                #ffffff,
+                #f8fafc
+            );
+
+            border: 1px solid #e2e8f0;
+
+            border-radius: 17px;
+
+            box-shadow: 0 7px 20px rgba(15, 23, 42, 0.06);
+        }
+
+        .member-info strong {
+            display: block;
+
+            font-size: 14px;
+
+            color: #0f172a;
+        }
+
+        .member-info span {
+            display: block;
+
+            margin-top: 4px;
+
+            font-size: 11px;
+
+            color: #64748b;
+        }
+
+        .member-cost {
+            font-weight: 800;
+
+            color: #4338ca;
+
+            white-space: nowrap;
+        }
+
+
+        /* =========================================================
+           15. TOTAL COST BOX
+           ========================================================= */
+
+        .total-box {
+            margin-top: 25px;
+
+            padding: 25px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #312e81,
+                    #4f46e5
+                );
+
+            color: white;
+
+            border-radius: 18px;
+
+            box-shadow: 0 15px 35px rgba(49, 46, 129, 0.25);
+        }
+
+        .total-box p {
+            font-size: 13px;
+
+            opacity: 0.85;
+        }
+
+        .total-box h2 {
+            margin-top: 4px;
+
+            font-size: 28px;
+        }
+
+
+        /* =========================================================
+           16. EMPTY MESSAGE
+           ========================================================= */
+
+        .empty-message {
+            padding: 30px;
+
+            text-align: center;
+
+            color: #94a3b8;
+
+            background: #f8fafc;
+
+            border: 1px dashed #cbd5e1;
+
+            border-radius: 15px;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================================================
+           17. RESPONSIVE DESIGN
+           ========================================================= */
+
+        @media (max-width: 1000px) {
+
+            .member-card {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+
+        @media (max-width: 700px) {
+
+            .app-container {
+                width: 96%;
+
+                margin: 15px auto;
+            }
+
+            .header {
+                padding: 25px;
+            }
+
+            .header-top {
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+            .content {
+                padding: 22px;
+            }
+
+            .form-card {
+                padding: 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full-width {
+                grid-column: auto;
+            }
+
+            .member-card {
+                grid-template-columns: 1fr;
+            }
+
+            .button-area {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .total-box {
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 10px;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- =========================================================
+         MAIN APPLICATION
+         ========================================================= -->
+
+    <div class="app-container">
+
+
+        <!-- =====================================================
+             HEADER
+             ===================================================== -->
+
+        <header class="header">
+
+            <div class="header-top">
+
+                <div class="brand">
+
+                    <h1>Expenses Tracker</h1>
+
+                    <p>
+                        Project Team & Human Resource Cost Management
+                    </p>
+
+                </div>
+
+                <div class="section-number">
+                    Section 07 • Team
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =====================================================
+             MAIN CONTENT
+             ===================================================== -->
+
+        <main class="content">
+
+
+            <!-- =================================================
+                 PAGE INTRODUCTION
+                 ================================================= -->
+
+            <div class="section-title">
+
+                <h2>Team Management</h2>
+
+                <p>
+                    Add project team members and calculate the
+                    required human-resource cost.
+                </p>
+
+            </div>
+
+
+            <!-- =================================================
+                 TEAM MEMBER FORM
+                 ================================================= -->
+
+            <div class="form-card">
+
+
+                <div class="form-grid">
+
+
+                    <!-- =========================================
+                         MEMBER NAME
+                         ========================================= -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Team Member Name
+                            <span class="required">*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="memberName"
+                            placeholder="Enter team member name"
+                        >
+
+                    </div>
+
+
+                    <!-- =========================================
+                         ROLE
+                         ========================================= -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Role
+                            <span class="required">*</span>
+                        </label>
+
+                        <select id="role">
+
+                            <option value="">
+                                Select role
+                            </option>
+
+                            <option>Project Manager</option>
+                            <option>Business Analyst</option>
+                            <option>UI/UX Designer</option>
+                            <option>Graphic Designer</option>
+                            <option>Frontend Developer</option>
+                            <option>Backend Developer</option>
+                            <option>Full Stack Developer</option>
+                            <option>Mobile Developer</option>
+                            <option>Database Developer</option>
+                            <option>DevOps Engineer</option>
+                            <option>QA Tester</option>
+                            <option>Content Writer</option>
+                            <option>SEO Specialist</option>
+                            <option>Digital Marketer</option>
+                            <option value="Other">Other</option>
+
+                        </select>
+
+
+                        <!--
+                            This input appears only when
+                            "Other" is selected.
+                        -->
+
+                        <div
+                            class="other-role-box"
+                            id="otherRoleBox"
+                        >
+
+                            <input
+                                type="text"
+                                id="otherRole"
+                                placeholder="Type custom role"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =========================================
+                         EMPLOYMENT TYPE
+                         ========================================= -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Employment Type
+                            <span class="required">*</span>
+                        </label>
+
+                        <select id="employmentType">
+
+                            <option value="">
+                                Select employment type
+                            </option>
+
+                            <option>Full Time</option>
+                            <option>Part Time</option>
+                            <option>Freelancer</option>
+                            <option>Contract</option>
+                            <option>Outsourced</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- =========================================
+                         PAYMENT TYPE
+                         ========================================= -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Payment Type
+                            <span class="required">*</span>
+                        </label>
+
+                        <select id="paymentType">
+
+                            <option value="">
+                                Select payment type
+                            </option>
+
+                            <option>Hourly</option>
+                            <option>Daily</option>
+                            <option>Weekly</option>
+                            <option>Monthly</option>
+                            <option>Fixed Project Fee</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- =========================================
+                         EXPERIENCE LEVEL
+                         ========================================= -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Experience Level
+                            <span class="required">*</span>
+                        </label>
+
+                        <select id="experience">
+
+                            <option value="">
+                                Select experience level
+                            </option>
+
+                            <option>Junior</option>
+                            <option>Mid-Level</option>
+                            <option>Senior</option>
+                            <option>Expert</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- =========================================
+                         CURRENCY
+                         ========================================= -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Currency
+                            <span class="required">*</span>
+                        </label>
+
+                        <div class="currency-wrapper">
+
+                            <!--
+                                User can search for a country
+                                or currency here.
+                            -->
+
+                            <input
+                                type="text"
+                                id="currencySearch"
+                                class="currency-search"
+                                placeholder="Search country or currency..."
+                                autocomplete="off"
+                            >
+
+
+                            <!--
+                                Selected currency is stored here.
+                            -->
+
+                            <input
+                                type="hidden"
+                                id="selectedCurrency"
+                            >
+
+
+                            <!--
+                                Currency search results appear here.
+                            -->
+
+                            <div
+                                id="currencyResults"
+                                class="currency-results"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =========================================
+                         COST
+                         ========================================= -->
+
+                    <div class="form-group full-width">
+
+                        <label>
+                            Cost
+                            <span class="required">*</span>
+                        </label>
+
+                        <div class="amount-wrapper">
+
+                            <!--
+                                This box automatically displays
+                                the selected currency symbol.
+                            -->
+
+                            <div
+                                class="currency-symbol"
+                                id="currencySymbol"
+                            >
+                                —
+                            </div>
+
+
+                            <!--
+                                Amount input accepts only numbers.
+                            -->
+
+                            <input
+                                type="number"
+                                id="cost"
+                                min="0"
+                                step="0.01"
+                                placeholder="Enter numeric cost amount"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- =================================================
+                     BUTTONS
+                     ================================================= -->
+
+                <div class="button-area">
+
+                    <button
+                        type="button"
+                        class="btn btn-secondary"
+                        onclick="resetForm()"
+                    >
+                        Clear Form
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn btn-primary"
+                        onclick="addTeamMember()"
+                    >
+                        + Add Team Member
+                    </button>
+
+                </div>
+
+
+                <!-- =================================================
+                     SUCCESS MESSAGE
+                     ================================================= -->
+
+                <div
+                    id="successMessage"
+                    class="success-message"
+                >
+                    ✓ Team member successfully added.
+                </div>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 TEAM MEMBER LIST
+                 ================================================= -->
+
+            <section class="team-section">
+
+
+                <div class="team-header">
+
+                    <h3>Project Team</h3>
+
+                    <div
+                        class="member-count"
+                        id="memberCount"
+                    >
+                        0 Members
+                    </div>
+
+                </div>
+
+
+                <!--
+                    New team members will be added dynamically here.
+                -->
+
+                <div
+                    id="memberList"
+                    class="member-list"
+                >
+
+                    <div
+                        class="empty-message"
+                        id="emptyMessage"
+                    >
+                        No team members added yet.
+                        Add your first project team member above.
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     TOTAL TEAM COST
+                     ================================================= -->
+
+                <div class="total-box">
+
+                    <div>
+
+                        <p>
+                            Total Human Resource Cost
+                        </p>
+
+                        <h2 id="totalCost">
+                            —
+                        </h2>
+
+                    </div>
+
+                    <div>
+
+                        <p>
+                            Total Team Members
+                        </p>
+
+                        <h2 id="totalMembers">
+                            0
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+            </section>
+
+
+        </main>
+
+    </div>
+
+
+    <!-- =========================================================
+         JAVASCRIPT
+         ========================================================= -->
+
+    <script>
+
+
+        /* =========================================================
+           1. CURRENCY DATA
+           =========================================================
+
+           Each currency contains:
+           - country name
+           - currency name
+           - currency code
+           - currency symbol
+        */
+
+        const currencies = [
+
+            {
+                country: "India",
+                name: "Indian Rupee",
+                code: "INR",
+                symbol: "₹"
+            },
+
+            {
+                country: "United States",
+                name: "US Dollar",
+                code: "USD",
+                symbol: "$"
+            },
+
+            {
+                country: "Canada",
+                name: "Canadian Dollar",
+                code: "CAD",
+                symbol: "C$"
+            },
+
+            {
+                country: "United Kingdom",
+                name: "British Pound",
+                code: "GBP",
+                symbol: "£"
+            },
+
+            {
+                country: "European Union",
+                name: "Euro",
+                code: "EUR",
+                symbol: "€"
+            },
+
+            {
+                country: "Japan",
+                name: "Japanese Yen",
+                code: "JPY",
+                symbol: "¥"
+            },
+
+            {
+                country: "China",
+                name: "Chinese Yuan",
+                code: "CNY",
+                symbol: "¥"
+            },
+
+            {
+                country: "Australia",
+                name: "Australian Dollar",
+                code: "AUD",
+                symbol: "A$"
+            },
+
+            {
+                country: "New Zealand",
+                name: "New Zealand Dollar",
+                code: "NZD",
+                symbol: "NZ$"
+            },
+
+            {
+                country: "Singapore",
+                name: "Singapore Dollar",
+                code: "SGD",
+                symbol: "S$"
+            },
+
+            {
+                country: "United Arab Emirates",
+                name: "UAE Dirham",
+                code: "AED",
+                symbol: "د.إ"
+            },
+
+            {
+                country: "Saudi Arabia",
+                name: "Saudi Riyal",
+                code: "SAR",
+                symbol: "﷼"
+            },
+
+            {
+                country: "South Africa",
+                name: "South African Rand",
+                code: "ZAR",
+                symbol: "R"
+            },
+
+            {
+                country: "Switzerland",
+                name: "Swiss Franc",
+                code: "CHF",
+                symbol: "CHF"
+            },
+
+            {
+                country: "Russia",
+                name: "Russian Ruble",
+                code: "RUB",
+                symbol: "₽"
+            },
+
+            {
+                country: "South Korea",
+                name: "South Korean Won",
+                code: "KRW",
+                symbol: "₩"
+            },
+
+            {
+                country: "Thailand",
+                name: "Thai Baht",
+                code: "THB",
+                symbol: "฿"
+            },
+
+            {
+                country: "Malaysia",
+                name: "Malaysian Ringgit",
+                code: "MYR",
+                symbol: "RM"
+            },
+
+            {
+                country: "Indonesia",
+                name: "Indonesian Rupiah",
+                code: "IDR",
+                symbol: "Rp"
+            },
+
+            {
+                country: "Brazil",
+                name: "Brazilian Real",
+                code: "BRL",
+                symbol: "R$"
+            },
+
+            {
+                country: "Mexico",
+                name: "Mexican Peso",
+                code: "MXN",
+                symbol: "$"
+            },
+
+            {
+                country: "Turkey",
+                name: "Turkish Lira",
+                code: "TRY",
+                symbol: "₺"
+            },
+
+            {
+                country: "Bangladesh",
+                name: "Bangladeshi Taka",
+                code: "BDT",
+                symbol: "৳"
+            },
+
+            {
+                country: "Nepal",
+                name: "Nepalese Rupee",
+                code: "NPR",
+                symbol: "रू"
+            },
+
+            {
+                country: "Sri Lanka",
+                name: "Sri Lankan Rupee",
+                code: "LKR",
+                symbol: "Rs"
+            }
+
+        ];
+
+
+        /* =========================================================
+           2. STORE TEAM MEMBERS
+           ========================================================= */
+
+        let teamMembers = [];
+
+
+        /* =========================================================
+           3. GET HTML ELEMENTS
+           ========================================================= */
+
+        const roleSelect =
+            document.getElementById("role");
+
+        const otherRoleBox =
+            document.getElementById("otherRoleBox");
+
+        const currencySearch =
+            document.getElementById("currencySearch");
+
+        const currencyResults =
+            document.getElementById("currencyResults");
+
+        const selectedCurrency =
+            document.getElementById("selectedCurrency");
+
+        const currencySymbol =
+            document.getElementById("currencySymbol");
+
+
+        /* =========================================================
+           4. OTHER ROLE FUNCTIONALITY
+           =========================================================
+
+           When the user selects "Other",
+           the custom role textbox becomes visible.
+        */
+
+        roleSelect.addEventListener("change", function () {
+
+            if (this.value === "Other") {
+
+                otherRoleBox.style.display = "block";
+
+            } else {
+
+                otherRoleBox.style.display = "none";
+
+                document.getElementById("otherRole").value = "";
+
+            }
+
+        });
+
+
+        /* =========================================================
+           5. CURRENCY SEARCH
+           =========================================================
+
+           User can type:
+           India
+           INR
+           Indian Rupee
+
+           and matching currencies will appear.
+        */
+
+        currencySearch.addEventListener("input", function () {
+
+            const searchText =
+                this.value.toLowerCase().trim();
+
+
+            currencyResults.innerHTML = "";
+
+
+            if (searchText === "") {
+
+                currencyResults.style.display = "none";
+
+                return;
+            }
+
+
+            const filteredCurrencies =
+                currencies.filter(function (currency) {
+
+                    return (
+                        currency.country.toLowerCase().includes(searchText) ||
+                        currency.name.toLowerCase().includes(searchText) ||
+                        currency.code.toLowerCase().includes(searchText)
+                    );
+
+                });
+
+
+            if (filteredCurrencies.length === 0) {
+
+                currencyResults.innerHTML =
+                    `<div class="currency-item">
+                        No currency found
+                    </div>`;
+
+                currencyResults.style.display = "block";
+
+                return;
+            }
+
+
+            filteredCurrencies.forEach(function (currency) {
+
+                const item =
+                    document.createElement("div");
+
+                item.className = "currency-item";
+
+
+                /*
+                    Example display:
+
+                    India — ₹ INR
+                */
+
+                item.innerHTML =
+                    `<strong>${currency.country}</strong>
+                     — ${currency.symbol} ${currency.code}
+                     <small> (${currency.name})</small>`;
+
+
+                item.addEventListener("click", function () {
+
+                    selectCurrency(currency);
+
+                });
+
+
+                currencyResults.appendChild(item);
+
+            });
+
+
+            currencyResults.style.display = "block";
+
+        });
+
+
+        /* =========================================================
+           6. SELECT CURRENCY
+           ========================================================= */
+
+        function selectCurrency(currency) {
+
+            /*
+                Show selected currency inside search box.
+            */
+
+            currencySearch.value =
+                `${currency.country} — ${currency.symbol} ${currency.code}`;
+
+
+            /*
+                Save currency code internally.
+            */
+
+            selectedCurrency.value =
+                currency.code;
+
+
+            /*
+                Display currency symbol beside cost.
+            */
+
+            currencySymbol.textContent =
+                currency.symbol;
+
+
+            /*
+                Hide search result box.
+            */
+
+            currencyResults.style.display = "none";
+
+        }
+
+
+        /* =========================================================
+           7. CLOSE CURRENCY SEARCH
+           ========================================================= */
+
+        document.addEventListener("click", function (event) {
+
+            if (!event.target.closest(".currency-wrapper")) {
+
+                currencyResults.style.display = "none";
+
+            }
+
+        });
+
+
+        /* =========================================================
+           8. ADD TEAM MEMBER
+           ========================================================= */
+
+        function addTeamMember() {
+
+            /*
+                Get values from the form.
+            */
+
+            const name =
+                document.getElementById("memberName").value.trim();
+
+            const roleValue =
+                roleSelect.value;
+
+            const otherRole =
+                document.getElementById("otherRole").value.trim();
+
+            const employment =
+                document.getElementById("employmentType").value;
+
+            const payment =
+                document.getElementById("paymentType").value;
+
+            const experience =
+                document.getElementById("experience").value;
+
+            const currencyCode =
+                selectedCurrency.value;
+
+            const cost =
+                parseFloat(
+                    document.getElementById("cost").value
+                );
+
+
+            /* =====================================================
+               VALIDATION
+               ===================================================== */
+
+            if (!name) {
+
+                alert("Please enter the team member name.");
+
+                return;
+            }
+
+
+            if (!roleValue) {
+
+                alert("Please select a role.");
+
+                return;
+            }
+
+
+            if (roleValue === "Other" && !otherRole) {
+
+                alert("Please enter the custom role.");
+
+                return;
+            }
+
+
+            if (!employment) {
+
+                alert("Please select employment type.");
+
+                return;
+            }
+
+
+            if (!payment) {
+
+                alert("Please select payment type.");
+
+                return;
+            }
+
+
+            if (!experience) {
+
+                alert("Please select experience level.");
+
+                return;
+            }
+
+
+            if (!currencyCode) {
+
+                alert("Please select a currency.");
+
+                return;
+            }
+
+
+            if (isNaN(cost) || cost <= 0) {
+
+                alert("Please enter a valid numeric cost greater than 0.");
+
+                return;
+            }
+
+
+            /* =====================================================
+               FIND CURRENCY INFORMATION
+               ===================================================== */
+
+            const currency =
+                currencies.find(function (item) {
+
+                    return item.code === currencyCode;
+
+                });
+
+
+            /* =====================================================
+               GET FINAL ROLE
+               ===================================================== */
+
+            let finalRole = roleValue;
+
+            if (roleValue === "Other") {
+
+                finalRole = otherRole;
+
+            }
+
+
+            /* =====================================================
+               CREATE TEAM MEMBER OBJECT
+               ===================================================== */
+
+            const member = {
+
+                id: Date.now(),
+
+                name: name,
+
+                role: finalRole,
+
+                employment: employment,
+
+                payment: payment,
+
+                experience: experience,
+
+                currency: currency,
+
+                cost: cost
+
+            };
+
+
+            /*
+                Add member to the teamMembers array.
+            */
+
+            teamMembers.push(member);
+
+
+            /*
+                Update the screen.
+            */
+
+            renderTeamMembers();
+
+
+            /*
+                Show success message.
+            */
+
+            showSuccessMessage();
+
+
+            /*
+                Clear the form.
+            */
+
+            resetForm();
+
+        }
+
+
+        /* =========================================================
+           9. DISPLAY TEAM MEMBERS
+           ========================================================= */
+
+        function renderTeamMembers() {
+
+            const memberList =
+                document.getElementById("memberList");
+
+            const emptyMessage =
+                document.getElementById("emptyMessage");
+
+
+            /*
+                Remove previous cards.
+            */
+
+            memberList.innerHTML = "";
+
+
+            if (teamMembers.length === 0) {
+
+                memberList.appendChild(emptyMessage);
+
+                return;
+            }
+
+
+            /*
+                Create a card for every team member.
+            */
+
+            teamMembers.forEach(function (member) {
+
+                const card =
+                    document.createElement("div");
+
+                card.className = "member-card";
+
+
+                card.innerHTML = `
+
+                    <div class="member-info">
+
+                        <strong>${escapeHTML(member.name)}</strong>
+
+                        <span>${escapeHTML(member.role)}</span>
+
+                    </div>
+
+
+                    <div class="member-info">
+
+                        <strong>${escapeHTML(member.employment)}</strong>
+
+                        <span>Employment Type</span>
+
+                    </div>
+
+
+                    <div class="member-info">
+
+                        <strong>${escapeHTML(member.payment)}</strong>
+
+                        <span>Payment Type</span>
+
+                    </div>
+
+
+                    <div class="member-info">
+
+                        <strong>${escapeHTML(member.experience)}</strong>
+
+                        <span>Experience Level</span>
+
+                    </div>
+
+
+                    <div class="member-cost">
+
+                        ${member.currency.symbol}
+                        ${formatNumber(member.cost)}
+                        ${member.currency.code}
+
+                    </div>
+
+
+                    <button
+                        class="btn btn-danger"
+                        onclick="removeMember(${member.id})"
+                    >
+                        Remove
+                    </button>
+
+                `;
+
+
+                memberList.appendChild(card);
+
+            });
+
+
+            /*
+                Update total team cost.
+            */
+
+            updateTotal();
+
+        }
+
+
+        /* =========================================================
+           10. REMOVE TEAM MEMBER
+           ========================================================= */
+
+        function removeMember(id) {
+
+            /*
+                Find the member and remove it.
+            */
+
+            teamMembers =
+                teamMembers.filter(function (member) {
+
+                    return member.id !== id;
+
+                });
+
+
+            /*
+                Refresh the team list.
+            */
+
+            renderTeamMembers();
+
+        }
+
+
+        /* =========================================================
+           11. TOTAL COST
+           ========================================================= */
+
+        function updateTotal() {
+
+            const totalMembers =
+                document.getElementById("totalMembers");
+
+            const memberCount =
+                document.getElementById("memberCount");
+
+            const totalCostElement =
+                document.getElementById("totalCost");
+
+
+            /*
+                Update member count.
+            */
+
+            totalMembers.textContent =
+                teamMembers.length;
+
+            memberCount.textContent =
+                `${teamMembers.length} ${
+                    teamMembers.length === 1
+                    ? "Member"
+                    : "Members"
+                }`;
+
+
+            /*
+                If there are no members,
+                show a dash.
+            */
+
+            if (teamMembers.length === 0) {
+
+                totalCostElement.textContent = "—";
+
+                return;
+            }
+
+
+            /*
+                Group total by currency.
+
+                This is important because:
+                ₹1000 + $1000 should NOT be treated
+                as one currency value.
+            */
+
+            const totals = {};
+
+
+            teamMembers.forEach(function (member) {
+
+                const code =
+                    member.currency.code;
+
+                if (!totals[code]) {
+
+                    totals[code] = {
+                        symbol: member.currency.symbol,
+                        amount: 0
+                    };
+
+                }
+
+                totals[code].amount += member.cost;
+
+            });
+
+
+            /*
+                Create total text.
+            */
+
+            const totalText =
+                Object.keys(totals)
+                    .map(function (code) {
+
+                        return (
+                            totals[code].symbol +
+                            " " +
+                            formatNumber(totals[code].amount) +
+                            " " +
+                            code
+                        );
+
+                    })
+                    .join("  |  ");
+
+
+            totalCostElement.textContent =
+                totalText;
+
+        }
+
+
+        /* =========================================================
+           12. NUMBER FORMATTING
+           ========================================================= */
+
+        function formatNumber(number) {
+
+            return new Intl.NumberFormat(
+                "en-IN",
+                {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                }
+            ).format(number);
+
+        }
+
+
+        /* =========================================================
+           13. SUCCESS MESSAGE
+           ========================================================= */
+
+        function showSuccessMessage() {
+
+            const message =
+                document.getElementById("successMessage");
+
+
+            message.style.display = "block";
+
+
+            /*
+                Automatically hide the message
+                after 3 seconds.
+            */
+
+            setTimeout(function () {
+
+                message.style.display = "none";
+
+            }, 3000);
+
+        }
+
+
+        /* =========================================================
+           14. RESET FORM
+           ========================================================= */
+
+        function resetForm() {
+
+            document.getElementById("memberName").value = "";
+
+            roleSelect.value = "";
+
+            document.getElementById("otherRole").value = "";
+
+            otherRoleBox.style.display = "none";
+
+            document.getElementById("employmentType").value = "";
+
+            document.getElementById("paymentType").value = "";
+
+            document.getElementById("experience").value = "";
+
+            currencySearch.value = "";
+
+            selectedCurrency.value = "";
+
+            currencySymbol.textContent = "—";
+
+            document.getElementById("cost").value = "";
+
+            currencyResults.style.display = "none";
+
+        }
+
+
+        /* =========================================================
+           15. SECURITY / SAFE TEXT DISPLAY
+           =========================================================
+
+           This function prevents user-entered text from
+           being interpreted as HTML.
+        */
+
+        function escapeHTML(text) {
+
+            const div =
+                document.createElement("div");
+
+            div.textContent = text;
+
+            return div.innerHTML;
+
+        }
+
+
+        /* =========================================================
+           16. INITIAL PAGE SETUP
+           ========================================================= */
+
+        updateTotal();
+
+
+    </script>
+
+
+</body>
+
+</html>

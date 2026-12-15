@@ -1,0 +1,3675 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- Basic character setting -->
+    <meta charset="UTF-8">
+
+    <!-- Make the website responsive on mobile and tablet -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Browser tab title -->
+    <title>Expenses Tracker | Project Expenses</title>
+
+    <!-- Professional Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+
+    <style>
+
+        /* =========================================================
+           1. BASIC SETTINGS
+           ========================================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+
+            font-family: "Poppins", sans-serif;
+
+            min-height: 100vh;
+
+            color: #1e293b;
+
+            /* Beautiful colourful background */
+            background:
+                radial-gradient(
+                    circle at top left,
+                    #dbeafe 0%,
+                    transparent 35%
+                ),
+                radial-gradient(
+                    circle at bottom right,
+                    #fce7f3 0%,
+                    transparent 35%
+                ),
+                linear-gradient(
+                    135deg,
+                    #eef2ff,
+                    #f8fafc
+                );
+        }
+
+
+        /* =========================================================
+           2. MAIN APPLICATION CONTAINER
+           ========================================================= */
+
+        .app-container {
+
+            width: 94%;
+
+            max-width: 1250px;
+
+            margin: 35px auto;
+
+            background: rgba(255, 255, 255, 0.95);
+
+            border-radius: 25px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 25px 60px
+                rgba(15, 23, 42, 0.16);
+        }
+
+
+        /* =========================================================
+           3. HEADER
+           ========================================================= */
+
+        .header {
+
+            padding: 35px 40px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #312e81,
+                    #4f46e5,
+                    #7c3aed
+                );
+        }
+
+        .header-top {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 20px;
+        }
+
+        .brand h1 {
+
+            font-size: 30px;
+
+            font-weight: 800;
+
+            letter-spacing: 0.5px;
+        }
+
+        .brand p {
+
+            margin-top: 7px;
+
+            font-size: 14px;
+
+            opacity: 0.9;
+        }
+
+        .section-number {
+
+            padding: 10px 18px;
+
+            border-radius: 30px;
+
+            background:
+                rgba(255, 255, 255, 0.16);
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.25);
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            white-space: nowrap;
+        }
+
+
+        /* =========================================================
+           4. MAIN CONTENT
+           ========================================================= */
+
+        .content {
+
+            padding: 40px;
+        }
+
+        .section-title {
+
+            margin-bottom: 25px;
+        }
+
+        .section-title h2 {
+
+            font-size: 25px;
+
+            font-weight: 800;
+
+            color: #312e81;
+        }
+
+        .section-title p {
+
+            margin-top: 7px;
+
+            color: #64748b;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================================================
+           5. FORM CARD
+           ========================================================= */
+
+        .form-card {
+
+            padding: 30px;
+
+            background: #ffffff;
+
+            border: 1px solid #e2e8f0;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 10px 30px
+                rgba(15, 23, 42, 0.07);
+        }
+
+
+        /* =========================================================
+           6. FORM GRID
+           ========================================================= */
+
+        .form-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 22px;
+        }
+
+        .form-group {
+
+            display: flex;
+
+            flex-direction: column;
+        }
+
+        .full-width {
+
+            grid-column: 1 / -1;
+        }
+
+        label {
+
+            margin-bottom: 8px;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            color: #334155;
+        }
+
+        .required {
+
+            color: #dc2626;
+        }
+
+
+        /* =========================================================
+           7. INPUT AND SELECT DESIGN
+           ========================================================= */
+
+        input,
+        select,
+        textarea {
+
+            width: 100%;
+
+            border: 1.5px solid #cbd5e1;
+
+            border-radius: 12px;
+
+            background: #f8fafc;
+
+            color: #1e293b;
+
+            font-family: "Poppins", sans-serif;
+
+            font-size: 14px;
+
+            outline: none;
+
+            transition: 0.25s;
+        }
+
+        input,
+        select {
+
+            height: 48px;
+
+            padding: 0 15px;
+        }
+
+        textarea {
+
+            min-height: 110px;
+
+            padding: 14px 15px;
+
+            resize: vertical;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+
+            color: #94a3b8;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+
+            border-color: #6366f1;
+
+            background: white;
+
+            box-shadow:
+                0 0 0 4px
+                rgba(99, 102, 241, 0.12);
+        }
+
+
+        /* =========================================================
+           8. CATEGORY CARDS
+           ========================================================= */
+
+        .category-title {
+
+            margin-top: 30px;
+
+            margin-bottom: 18px;
+
+            font-size: 18px;
+
+            font-weight: 800;
+
+            color: #312e81;
+        }
+
+        .category-buttons {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 15px;
+
+            margin-bottom: 25px;
+        }
+
+        .category-card {
+
+            padding: 18px;
+
+            border-radius: 16px;
+
+            border: 2px solid transparent;
+
+            cursor: pointer;
+
+            text-align: left;
+
+            transition: 0.25s;
+
+            background: #f8fafc;
+        }
+
+        .category-card:hover {
+
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 10px 25px
+                rgba(15, 23, 42, 0.10);
+        }
+
+        .category-card.active {
+
+            border-color: #6366f1;
+
+            background: #eef2ff;
+
+            box-shadow:
+                0 8px 20px
+                rgba(79, 70, 229, 0.12);
+        }
+
+        .category-card h3 {
+
+            font-size: 15px;
+
+            margin-bottom: 5px;
+        }
+
+        .category-card p {
+
+            font-size: 11px;
+
+            color: #64748b;
+        }
+
+        .development h3 {
+
+            color: #2563eb;
+        }
+
+        .marketing h3 {
+
+            color: #db2777;
+        }
+
+        .other h3 {
+
+            color: #059669;
+        }
+
+
+        /* =========================================================
+           9. CUSTOM CATEGORY BOX
+           ========================================================= */
+
+        .custom-category {
+
+            display: none;
+
+            margin-top: 10px;
+        }
+
+
+        /* =========================================================
+           10. CURRENCY SEARCH
+           ========================================================= */
+
+        .currency-wrapper {
+
+            position: relative;
+        }
+
+        .currency-results {
+
+            position: absolute;
+
+            left: 0;
+
+            right: 0;
+
+            top: 54px;
+
+            z-index: 50;
+
+            max-height: 220px;
+
+            overflow-y: auto;
+
+            background: white;
+
+            border: 1px solid #cbd5e1;
+
+            border-radius: 12px;
+
+            display: none;
+
+            box-shadow:
+                0 15px 35px
+                rgba(15, 23, 42, 0.15);
+        }
+
+        .currency-item {
+
+            padding: 12px 15px;
+
+            cursor: pointer;
+
+            font-size: 13px;
+
+            border-bottom:
+                1px solid #f1f5f9;
+        }
+
+        .currency-item:hover {
+
+            background: #eef2ff;
+        }
+
+
+        /* =========================================================
+           11. AMOUNT AREA
+           ========================================================= */
+
+        .amount-wrapper {
+
+            display: flex;
+
+            gap: 10px;
+
+            align-items: center;
+        }
+
+        .currency-symbol {
+
+            min-width: 60px;
+
+            height: 48px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background: #eef2ff;
+
+            color: #4338ca;
+
+            border:
+                1px solid #c7d2fe;
+
+            border-radius: 12px;
+
+            font-weight: 800;
+        }
+
+        .amount-wrapper input {
+
+            flex: 1;
+        }
+
+
+        /* =========================================================
+           12. BUTTON DESIGN
+           ========================================================= */
+
+        .button-area {
+
+            display: flex;
+
+            justify-content: flex-end;
+
+            gap: 15px;
+
+            margin-top: 28px;
+        }
+
+        .btn {
+
+            border: none;
+
+            border-radius: 12px;
+
+            padding: 13px 22px;
+
+            font-family:
+                "Poppins", sans-serif;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            color: white;
+
+            transition: 0.15s;
+        }
+
+        /* Main 3D button */
+        .btn-primary {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #4f46e5,
+                    #7c3aed
+                );
+
+            box-shadow:
+                0 5px 0 #312e81,
+                0 10px 20px
+                rgba(79, 70, 229, 0.25);
+        }
+
+        .btn-primary:hover {
+
+            transform: translateY(-2px);
+        }
+
+        .btn-primary:active {
+
+            transform: translateY(4px);
+
+            box-shadow:
+                0 1px 0 #312e81;
+        }
+
+        .btn-secondary {
+
+            background: #64748b;
+
+            box-shadow:
+                0 5px 0 #475569;
+        }
+
+        .btn-danger {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ef4444,
+                    #dc2626
+                );
+
+            box-shadow:
+                0 4px 0 #991b1b;
+        }
+
+        .btn-edit {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f59e0b,
+                    #d97706
+                );
+
+            box-shadow:
+                0 4px 0 #92400e;
+        }
+
+
+        /* =========================================================
+           13. SUCCESS MESSAGE
+           ========================================================= */
+
+        .success-message {
+
+            display: none;
+
+            margin-top: 20px;
+
+            padding: 14px 18px;
+
+            border-radius: 12px;
+
+            background: #dcfce7;
+
+            border: 1px solid #86efac;
+
+            color: #166534;
+
+            font-size: 14px;
+
+            font-weight: 600;
+        }
+
+
+        /* =========================================================
+           14. ERROR MESSAGE
+           ========================================================= */
+
+        .error-message {
+
+            display: none;
+
+            margin-top: 20px;
+
+            padding: 14px 18px;
+
+            border-radius: 12px;
+
+            background: #fee2e2;
+
+            border: 1px solid #fecaca;
+
+            color: #991b1b;
+
+            font-size: 14px;
+
+            font-weight: 600;
+        }
+
+
+        /* =========================================================
+           15. EXPENSE LIST
+           ========================================================= */
+
+        .expense-section {
+
+            margin-top: 35px;
+        }
+
+        .expense-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 18px;
+        }
+
+        .expense-header h3 {
+
+            font-size: 20px;
+
+            color: #312e81;
+        }
+
+        .expense-count {
+
+            padding: 7px 14px;
+
+            background: #eef2ff;
+
+            color: #4338ca;
+
+            border-radius: 20px;
+
+            font-size: 12px;
+
+            font-weight: 700;
+        }
+
+
+        /* =========================================================
+           16. EXPENSE CARD
+           ========================================================= */
+
+        .expense-list {
+
+            display: grid;
+
+            gap: 18px;
+        }
+
+        .expense-card {
+
+            padding: 22px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ffffff,
+                    #f8fafc
+                );
+
+            border:
+                1px solid #e2e8f0;
+
+            border-radius: 18px;
+
+            box-shadow:
+                0 8px 25px
+                rgba(15, 23, 42, 0.06);
+        }
+
+        .expense-top {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: flex-start;
+
+            gap: 15px;
+        }
+
+        .expense-name {
+
+            font-size: 17px;
+
+            font-weight: 800;
+
+            color: #0f172a;
+        }
+
+        .expense-category {
+
+            display: inline-block;
+
+            margin-top: 5px;
+
+            padding: 5px 10px;
+
+            border-radius: 20px;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            background: #eef2ff;
+
+            color: #4338ca;
+        }
+
+        .expense-amount {
+
+            font-size: 20px;
+
+            font-weight: 800;
+
+            color: #4338ca;
+
+            white-space: nowrap;
+        }
+
+        .expense-details {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 12px;
+
+            margin-top: 20px;
+
+            padding-top: 18px;
+
+            border-top:
+                1px solid #e2e8f0;
+        }
+
+        .detail-item {
+
+            font-size: 12px;
+        }
+
+        .detail-item strong {
+
+            display: block;
+
+            margin-bottom: 3px;
+
+            color: #334155;
+        }
+
+        .detail-item span {
+
+            color: #64748b;
+        }
+
+        .expense-description {
+
+            margin-top: 15px;
+
+            padding: 12px;
+
+            background: #f8fafc;
+
+            border-radius: 10px;
+
+            font-size: 12px;
+
+            color: #64748b;
+        }
+
+        .expense-actions {
+
+            display: flex;
+
+            justify-content: flex-end;
+
+            gap: 10px;
+
+            margin-top: 18px;
+        }
+
+        .small-btn {
+
+            padding: 8px 14px;
+
+            font-size: 11px;
+        }
+
+
+        /* =========================================================
+           17. EMPTY MESSAGE
+           ========================================================= */
+
+        .empty-message {
+
+            padding: 35px;
+
+            text-align: center;
+
+            color: #94a3b8;
+
+            background: #f8fafc;
+
+            border:
+                1px dashed #cbd5e1;
+
+            border-radius: 15px;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================================================
+           18. TOTAL EXPENSE BOX
+           ========================================================= */
+
+        .total-box {
+
+            margin-top: 25px;
+
+            padding: 25px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #312e81,
+                    #4f46e5
+                );
+
+            color: white;
+
+            border-radius: 18px;
+
+            box-shadow:
+                0 15px 35px
+                rgba(49, 46, 129, 0.25);
+        }
+
+        .total-box h3 {
+
+            font-size: 15px;
+
+            opacity: 0.9;
+        }
+
+        .total-list {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 15px;
+
+            margin-top: 15px;
+        }
+
+        .total-item {
+
+            min-width: 180px;
+
+            padding: 15px;
+
+            background:
+                rgba(255, 255, 255, 0.12);
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.18);
+
+            border-radius: 12px;
+        }
+
+        .total-item small {
+
+            display: block;
+
+            opacity: 0.8;
+
+            font-size: 11px;
+        }
+
+        .total-item strong {
+
+            display: block;
+
+            margin-top: 5px;
+
+            font-size: 20px;
+        }
+
+
+        /* =========================================================
+           19. RESPONSIVE DESIGN
+           ========================================================= */
+
+        @media (max-width: 900px) {
+
+            .category-buttons {
+
+                grid-template-columns: 1fr;
+            }
+
+            .expense-details {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+        }
+
+
+        @media (max-width: 700px) {
+
+            .app-container {
+
+                width: 96%;
+
+                margin: 15px auto;
+            }
+
+            .header {
+
+                padding: 25px;
+            }
+
+            .header-top {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+            .content {
+
+                padding: 22px;
+            }
+
+            .form-card {
+
+                padding: 20px;
+            }
+
+            .form-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+
+                grid-column: auto;
+            }
+
+            .button-area {
+
+                flex-direction: column;
+            }
+
+            .btn {
+
+                width: 100%;
+            }
+
+            .expense-top {
+
+                flex-direction: column;
+            }
+
+            .expense-details {
+
+                grid-template-columns: 1fr;
+            }
+
+            .expense-actions {
+
+                flex-direction: column;
+            }
+
+            .small-btn {
+
+                width: 100%;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================================
+         MAIN APPLICATION
+         ========================================================= -->
+
+    <div class="app-container">
+
+
+        <!-- =====================================================
+             HEADER
+             ===================================================== -->
+
+        <header class="header">
+
+            <div class="header-top">
+
+                <div class="brand">
+
+                    <h1>Expenses Tracker</h1>
+
+                    <p>
+                        Project Expense Management & Financial Tracking
+                    </p>
+
+                </div>
+
+                <div class="section-number">
+
+                    Section 08 • Expenses
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =====================================================
+             MAIN CONTENT
+             ===================================================== -->
+
+        <main class="content">
+
+
+            <!-- =================================================
+                 PAGE INTRODUCTION
+                 ================================================= -->
+
+            <div class="section-title">
+
+                <h2>Project Expenses</h2>
+
+                <p>
+                    Record and manage development, marketing,
+                    and other project-related expenses.
+                </p>
+
+            </div>
+
+
+            <!-- =================================================
+                 EXPENSE FORM
+                 ================================================= -->
+
+            <div class="form-card">
+
+
+                <!-- =================================================
+                     EXPENSE CATEGORY
+                     ================================================= -->
+
+                <h3 class="category-title">
+                    Select Expense Category
+                </h3>
+
+
+                <div class="category-buttons">
+
+
+                    <!-- Development -->
+                    <div
+                        class="category-card development"
+                        data-category="Development"
+                        onclick="selectCategory('Development')"
+                    >
+
+                        <h3>
+                            Development Expenses
+                        </h3>
+
+                        <p>
+                            Frontend, Backend, UI/UX,
+                            Testing and development costs.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Marketing -->
+                    <div
+                        class="category-card marketing"
+                        data-category="Marketing"
+                        onclick="selectCategory('Marketing')"
+                    >
+
+                        <h3>
+                            Marketing Expenses
+                        </h3>
+
+                        <p>
+                            SEO, Digital Marketing,
+                            Advertisement and Marketing.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Other -->
+                    <div
+                        class="category-card other"
+                        data-category="Other"
+                        onclick="selectCategory('Other')"
+                    >
+
+                        <h3>
+                            Other Expenses
+                        </h3>
+
+                        <p>
+                            Travel, Food, Internet,
+                            Office and miscellaneous costs.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     FORM GRID
+                     ================================================= -->
+
+                <div class="form-grid">
+
+
+                    <!-- =================================================
+                         EXPENSE NAME
+                         ================================================= -->
+
+                    <div class="form-group">
+
+                        <label>
+
+                            Expense Name
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <input
+                            type="text"
+                            id="expenseName"
+                            placeholder="Example: Website development"
+                        >
+
+                    </div>
+
+
+                    <!-- =================================================
+                         EXPENSE CATEGORY / SUB CATEGORY
+                         ================================================= -->
+
+                    <div class="form-group">
+
+                        <label>
+
+                            Expense Category
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <select id="expenseCategory">
+
+                            <option value="">
+                                Select expense category
+                            </option>
+
+                            <!-- Development options -->
+
+                            <optgroup label="Development Expenses">
+
+                                <option>
+                                    Frontend Development
+                                </option>
+
+                                <option>
+                                    Backend Development
+                                </option>
+
+                                <option>
+                                    UI/UX
+                                </option>
+
+                                <option>
+                                    Testing
+                                </option>
+
+                                <option>
+                                    Other Development
+                                </option>
+
+                            </optgroup>
+
+
+                            <!-- Marketing options -->
+
+                            <optgroup label="Marketing Expenses">
+
+                                <option>
+                                    SEO
+                                </option>
+
+                                <option>
+                                    Digital Marketing
+                                </option>
+
+                                <option>
+                                    Advertisement
+                                </option>
+
+                                <option>
+                                    Marketing
+                                </option>
+
+                            </optgroup>
+
+
+                            <!-- Other expense options -->
+
+                            <optgroup label="Other Expenses">
+
+                                <option>
+                                    Travel
+                                </option>
+
+                                <option>
+                                    Transportation
+                                </option>
+
+                                <option>
+                                    Food
+                                </option>
+
+                                <option>
+                                    Accommodation
+                                </option>
+
+                                <option>
+                                    Internet
+                                </option>
+
+                                <option>
+                                    Electricity
+                                </option>
+
+                                <option>
+                                    Office
+                                </option>
+
+                                <option>
+                                    Printing
+                                </option>
+
+                                <option>
+                                    Meeting
+                                </option>
+
+                                <option>
+                                    Communication
+                                </option>
+
+                                <option>
+                                    Bank Charges
+                                </option>
+
+                                <option>
+                                    Tax
+                                </option>
+
+                                <option>
+                                    Miscellaneous
+                                </option>
+
+                                <option value="Other Expense">
+                                    Other
+                                </option>
+
+                            </optgroup>
+
+                        </select>
+
+
+                        <!--
+                            This input appears when the user selects Other.
+                        -->
+
+                        <div
+                            id="customCategoryBox"
+                            class="custom-category"
+                        >
+
+                            <input
+                                type="text"
+                                id="customCategory"
+                                placeholder="Type your custom expense category"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =================================================
+                         CURRENCY
+                         ================================================= -->
+
+                    <div class="form-group">
+
+                        <label>
+
+                            Currency
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <div class="currency-wrapper">
+
+
+                            <!--
+                                User can search country or currency.
+                            -->
+
+                            <input
+                                type="text"
+                                id="currencySearch"
+                                placeholder="Search country or currency..."
+                                autocomplete="off"
+                            >
+
+
+                            <!--
+                                Hidden field stores currency code.
+                            -->
+
+                            <input
+                                type="hidden"
+                                id="selectedCurrency"
+                            >
+
+
+                            <!-- Search result list -->
+
+                            <div
+                                id="currencyResults"
+                                class="currency-results"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =================================================
+                         AMOUNT
+                         ================================================= -->
+
+                    <div class="form-group">
+
+                        <label>
+
+                            Amount
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <div class="amount-wrapper">
+
+
+                            <!-- Selected currency symbol -->
+
+                            <div
+                                id="currencySymbol"
+                                class="currency-symbol"
+                            >
+                                —
+                            </div>
+
+
+                            <!--
+                                Numeric input.
+                                User cannot enter text here.
+                            -->
+
+                            <input
+                                type="number"
+                                id="amount"
+                                min="0"
+                                step="0.01"
+                                placeholder="Enter numeric amount"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =================================================
+                         DATE
+                         ================================================= -->
+
+                    <div class="form-group">
+
+                        <label>
+
+                            Expense Date
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <input
+                            type="date"
+                            id="expenseDate"
+                        >
+
+                    </div>
+
+
+                    <!-- =================================================
+                         EXPENSE TYPE
+                         ================================================= -->
+
+                    <div class="form-group">
+
+                        <label>
+
+                            Expense Type
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <select id="expenseType">
+
+                            <option value="">
+                                Select expense type
+                            </option>
+
+                            <option>
+                                Fixed
+                            </option>
+
+                            <option>
+                                Variable
+                            </option>
+
+                            <option>
+                                One Time
+                            </option>
+
+                            <option>
+                                Recurring
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- =================================================
+                         PAYMENT STATUS
+                         ================================================= -->
+
+                    <div class="form-group">
+
+                        <label>
+
+                            Payment Status
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <select id="paymentStatus">
+
+                            <option value="">
+                                Select payment status
+                            </option>
+
+                            <option>
+                                Paid
+                            </option>
+
+                            <option>
+                                Pending
+                            </option>
+
+                            <option>
+                                Partially Paid
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- =================================================
+                         PAYMENT METHOD
+                         ================================================= -->
+
+                    <div class="form-group">
+
+                        <label>
+
+                            Payment Method
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <select id="paymentMethod">
+
+                            <option value="">
+                                Select payment method
+                            </option>
+
+                            <option>
+                                Cash
+                            </option>
+
+                            <option>
+                                Bank Transfer
+                            </option>
+
+                            <option>
+                                Card
+                            </option>
+
+                            <option>
+                                UPI
+                            </option>
+
+                            <option>
+                                Online Payment
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+
+                        <!--
+                            Custom payment method textbox.
+                        -->
+
+                        <div
+                            id="customPaymentBox"
+                            class="custom-category"
+                        >
+
+                            <input
+                                type="text"
+                                id="customPayment"
+                                placeholder="Type custom payment method"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =================================================
+                         DESCRIPTION
+                         ================================================= -->
+
+                    <div class="form-group full-width">
+
+                        <label>
+
+                            Description
+
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <textarea
+                            id="description"
+                            placeholder="Describe what this expense is for..."
+                        ></textarea>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- =================================================
+                     BUTTONS
+                     ================================================= -->
+
+                <div class="button-area">
+
+                    <button
+                        type="button"
+                        class="btn btn-secondary"
+                        onclick="resetForm()"
+                    >
+                        Clear Form
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn btn-primary"
+                        onclick="addExpense()"
+                    >
+                        + Add Expense
+                    </button>
+
+                </div>
+
+
+                <!-- Success message -->
+
+                <div
+                    id="successMessage"
+                    class="success-message"
+                >
+                    ✓ Expense successfully added.
+                </div>
+
+
+                <!-- Error message -->
+
+                <div
+                    id="errorMessage"
+                    class="error-message"
+                ></div>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 EXPENSE LIST
+                 ================================================= -->
+
+            <section class="expense-section">
+
+
+                <div class="expense-header">
+
+                    <h3>
+                        Added Expenses
+                    </h3>
+
+                    <div
+                        id="expenseCount"
+                        class="expense-count"
+                    >
+                        0 Expenses
+                    </div>
+
+                </div>
+
+
+                <!-- Dynamic expense cards will appear here -->
+
+                <div
+                    id="expenseList"
+                    class="expense-list"
+                >
+
+                    <div
+                        id="emptyMessage"
+                        class="empty-message"
+                    >
+
+                        No expenses added yet.
+                        Add your first project expense above.
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     TOTAL EXPENSE
+                     ================================================= -->
+
+                <div class="total-box">
+
+                    <h3>
+                        Total Project Expenses
+                    </h3>
+
+
+                    <!-- Currency-wise totals appear here -->
+
+                    <div
+                        id="totalList"
+                        class="total-list"
+                    >
+
+                        <div class="total-item">
+
+                            <small>
+                                Total
+                            </small>
+
+                            <strong>
+                                —
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </section>
+
+
+        </main>
+
+    </div>
+
+
+    <!-- =========================================================
+         JAVASCRIPT
+         ========================================================= -->
+
+    <script>
+
+
+        /* =========================================================
+           1. CURRENCY DATA
+           =========================================================
+
+           This list contains different countries and currencies.
+
+           Example:
+           India — ₹ INR
+           United States — $ USD
+           United Kingdom — £ GBP
+        */
+
+        const currencies = [
+
+            {
+                country: "India",
+                name: "Indian Rupee",
+                code: "INR",
+                symbol: "₹"
+            },
+
+            {
+                country: "United States",
+                name: "US Dollar",
+                code: "USD",
+                symbol: "$"
+            },
+
+            {
+                country: "Canada",
+                name: "Canadian Dollar",
+                code: "CAD",
+                symbol: "C$"
+            },
+
+            {
+                country: "United Kingdom",
+                name: "British Pound",
+                code: "GBP",
+                symbol: "£"
+            },
+
+            {
+                country: "European Union",
+                name: "Euro",
+                code: "EUR",
+                symbol: "€"
+            },
+
+            {
+                country: "Japan",
+                name: "Japanese Yen",
+                code: "JPY",
+                symbol: "¥"
+            },
+
+            {
+                country: "China",
+                name: "Chinese Yuan",
+                code: "CNY",
+                symbol: "¥"
+            },
+
+            {
+                country: "Australia",
+                name: "Australian Dollar",
+                code: "AUD",
+                symbol: "A$"
+            },
+
+            {
+                country: "New Zealand",
+                name: "New Zealand Dollar",
+                code: "NZD",
+                symbol: "NZ$"
+            },
+
+            {
+                country: "Singapore",
+                name: "Singapore Dollar",
+                code: "SGD",
+                symbol: "S$"
+            },
+
+            {
+                country: "United Arab Emirates",
+                name: "UAE Dirham",
+                code: "AED",
+                symbol: "د.إ"
+            },
+
+            {
+                country: "Saudi Arabia",
+                name: "Saudi Riyal",
+                code: "SAR",
+                symbol: "﷼"
+            },
+
+            {
+                country: "South Africa",
+                name: "South African Rand",
+                code: "ZAR",
+                symbol: "R"
+            },
+
+            {
+                country: "Switzerland",
+                name: "Swiss Franc",
+                code: "CHF",
+                symbol: "CHF"
+            },
+
+            {
+                country: "Russia",
+                name: "Russian Ruble",
+                code: "RUB",
+                symbol: "₽"
+            },
+
+            {
+                country: "South Korea",
+                name: "South Korean Won",
+                code: "KRW",
+                symbol: "₩"
+            },
+
+            {
+                country: "Thailand",
+                name: "Thai Baht",
+                code: "THB",
+                symbol: "฿"
+            },
+
+            {
+                country: "Malaysia",
+                name: "Malaysian Ringgit",
+                code: "MYR",
+                symbol: "RM"
+            },
+
+            {
+                country: "Indonesia",
+                name: "Indonesian Rupiah",
+                code: "IDR",
+                symbol: "Rp"
+            },
+
+            {
+                country: "Brazil",
+                name: "Brazilian Real",
+                code: "BRL",
+                symbol: "R$"
+            },
+
+            {
+                country: "Mexico",
+                name: "Mexican Peso",
+                code: "MXN",
+                symbol: "$"
+            },
+
+            {
+                country: "Turkey",
+                name: "Turkish Lira",
+                code: "TRY",
+                symbol: "₺"
+            },
+
+            {
+                country: "Bangladesh",
+                name: "Bangladeshi Taka",
+                code: "BDT",
+                symbol: "৳"
+            },
+
+            {
+                country: "Nepal",
+                name: "Nepalese Rupee",
+                code: "NPR",
+                symbol: "रू"
+            },
+
+            {
+                country: "Sri Lanka",
+                name: "Sri Lankan Rupee",
+                code: "LKR",
+                symbol: "Rs"
+            }
+
+        ];
+
+
+        /* =========================================================
+           2. STORE EXPENSES
+           ========================================================= */
+
+        let expenses = [];
+
+
+        /* =========================================================
+           3. STORE EDITING EXPENSE ID
+           ========================================================= */
+
+        let editingExpenseId = null;
+
+
+        /* =========================================================
+           4. GET IMPORTANT HTML ELEMENTS
+           ========================================================= */
+
+        const currencySearch =
+            document.getElementById("currencySearch");
+
+        const currencyResults =
+            document.getElementById("currencyResults");
+
+        const selectedCurrency =
+            document.getElementById("selectedCurrency");
+
+        const currencySymbol =
+            document.getElementById("currencySymbol");
+
+
+        /* =========================================================
+           5. CATEGORY SELECTION
+           =========================================================
+
+           When the user selects a main category,
+           the related sub-category list is shown automatically.
+        */
+
+        function selectCategory(category) {
+
+            /*
+                Remove active style from all cards.
+            */
+
+            document.querySelectorAll(".category-card")
+                .forEach(function(card) {
+
+                    card.classList.remove("active");
+
+                });
+
+
+            /*
+                Add active style to selected category.
+            */
+
+            const selectedCard =
+                document.querySelector(
+                    `[data-category="${category}"]`
+                );
+
+            if (selectedCard) {
+
+                selectedCard.classList.add("active");
+
+            }
+
+
+            /*
+                Change the category dropdown.
+            */
+
+            const categorySelect =
+                document.getElementById("expenseCategory");
+
+
+            /*
+                Move the dropdown to the first
+                matching option.
+            */
+
+            const options =
+                categorySelect.options;
+
+
+            for (let i = 0; i < options.length; i++) {
+
+                if (
+                    category === "Development" &&
+                    options[i].text ===
+                    "Frontend Development"
+                ) {
+
+                    categorySelect.value =
+                        options[i].value;
+
+                    break;
+                }
+
+                if (
+                    category === "Marketing" &&
+                    options[i].text === "SEO"
+                ) {
+
+                    categorySelect.value =
+                        options[i].value;
+
+                    break;
+                }
+
+                if (
+                    category === "Other" &&
+                    options[i].text === "Travel"
+                ) {
+
+                    categorySelect.value =
+                        options[i].value;
+
+                    break;
+                }
+
+            }
+
+        }
+
+
+        /* =========================================================
+           6. CATEGORY DROPDOWN CHANGE
+           ========================================================= */
+
+        document
+            .getElementById("expenseCategory")
+            .addEventListener(
+                "change",
+                function() {
+
+                    const value = this.value;
+
+
+                    /*
+                        If "Other" is selected,
+                        show custom category textbox.
+                    */
+
+                    if (value === "Other Expense") {
+
+                        document
+                            .getElementById(
+                                "customCategoryBox"
+                            )
+                            .style.display = "block";
+
+                    } else {
+
+                        document
+                            .getElementById(
+                                "customCategoryBox"
+                            )
+                            .style.display = "none";
+
+                        document
+                            .getElementById(
+                                "customCategory"
+                            )
+                            .value = "";
+
+                    }
+
+
+                    /*
+                        Highlight the correct main category.
+                    */
+
+                    document
+                        .querySelectorAll(".category-card")
+                        .forEach(function(card) {
+
+                            card.classList.remove("active");
+
+                        });
+
+
+                    if (
+                        [
+                            "Frontend Development",
+                            "Backend Development",
+                            "UI/UX",
+                            "Testing",
+                            "Other Development"
+                        ].includes(value)
+                    ) {
+
+                        document
+                            .querySelector(
+                                '[data-category="Development"]'
+                            )
+                            .classList.add("active");
+
+                    }
+
+
+                    if (
+                        [
+                            "SEO",
+                            "Digital Marketing",
+                            "Advertisement",
+                            "Marketing"
+                        ].includes(value)
+                    ) {
+
+                        document
+                            .querySelector(
+                                '[data-category="Marketing"]'
+                            )
+                            .classList.add("active");
+
+                    }
+
+
+                    if (
+                        [
+                            "Travel",
+                            "Transportation",
+                            "Food",
+                            "Accommodation",
+                            "Internet",
+                            "Electricity",
+                            "Office",
+                            "Printing",
+                            "Meeting",
+                            "Communication",
+                            "Bank Charges",
+                            "Tax",
+                            "Miscellaneous",
+                            "Other Expense"
+                        ].includes(value)
+                    ) {
+
+                        document
+                            .querySelector(
+                                '[data-category="Other"]'
+                            )
+                            .classList.add("active");
+
+                    }
+
+                }
+            );
+
+
+        /* =========================================================
+           7. PAYMENT METHOD CHANGE
+           =========================================================
+
+           If the user selects Other,
+           show a custom payment method textbox.
+        */
+
+        document
+            .getElementById("paymentMethod")
+            .addEventListener(
+                "change",
+                function() {
+
+                    const box =
+                        document.getElementById(
+                            "customPaymentBox"
+                        );
+
+                    if (this.value === "Other") {
+
+                        box.style.display = "block";
+
+                    } else {
+
+                        box.style.display = "none";
+
+                        document
+                            .getElementById(
+                                "customPayment"
+                            )
+                            .value = "";
+
+                    }
+
+                }
+            );
+
+
+        /* =========================================================
+           8. CURRENCY SEARCH
+           ========================================================= */
+
+        currencySearch.addEventListener(
+            "input",
+            function() {
+
+                const text =
+                    this.value
+                        .toLowerCase()
+                        .trim();
+
+
+                currencyResults.innerHTML = "";
+
+
+                /*
+                    Hide result box if search is empty.
+                */
+
+                if (!text) {
+
+                    currencyResults.style.display =
+                        "none";
+
+                    return;
+                }
+
+
+                /*
+                    Search country, currency name
+                    and currency code.
+                */
+
+                const results =
+                    currencies.filter(
+                        function(currency) {
+
+                            return (
+
+                                currency.country
+                                    .toLowerCase()
+                                    .includes(text)
+
+                                ||
+
+                                currency.name
+                                    .toLowerCase()
+                                    .includes(text)
+
+                                ||
+
+                                currency.code
+                                    .toLowerCase()
+                                    .includes(text)
+
+                            );
+
+                        }
+                    );
+
+
+                if (results.length === 0) {
+
+                    currencyResults.innerHTML =
+                        `
+                        <div class="currency-item">
+                            No currency found.
+                        </div>
+                        `;
+
+                    currencyResults.style.display =
+                        "block";
+
+                    return;
+                }
+
+
+                /*
+                    Show matching currencies.
+                */
+
+                results.forEach(
+                    function(currency) {
+
+                        const item =
+                            document.createElement(
+                                "div"
+                            );
+
+                        item.className =
+                            "currency-item";
+
+
+                        /*
+                            Example:
+
+                            India — ₹ INR
+                        */
+
+                        item.innerHTML = `
+
+                            <strong>
+                                ${currency.country}
+                            </strong>
+
+                            —
+                            ${currency.symbol}
+                            ${currency.code}
+
+                            <small>
+                                (${currency.name})
+                            </small>
+
+                        `;
+
+
+                        /*
+                            Select currency when clicked.
+                        */
+
+                        item.addEventListener(
+                            "click",
+                            function() {
+
+                                selectCurrency(currency);
+
+                            }
+                        );
+
+
+                        currencyResults
+                            .appendChild(item);
+
+                    }
+                );
+
+
+                currencyResults.style.display =
+                    "block";
+
+            }
+        );
+
+
+        /* =========================================================
+           9. SELECT CURRENCY
+           ========================================================= */
+
+        function selectCurrency(currency) {
+
+            /*
+                Show selected country and currency
+                inside the search box.
+            */
+
+            currencySearch.value =
+                `${currency.country} — ${currency.symbol} ${currency.code}`;
+
+
+            /*
+                Save currency code.
+            */
+
+            selectedCurrency.value =
+                currency.code;
+
+
+            /*
+                Display currency symbol beside amount.
+            */
+
+            currencySymbol.textContent =
+                currency.symbol;
+
+
+            /*
+                Hide search result box.
+            */
+
+            currencyResults.style.display =
+                "none";
+
+        }
+
+
+        /* =========================================================
+           10. CLOSE CURRENCY RESULT BOX
+           ========================================================= */
+
+        document.addEventListener(
+            "click",
+            function(event) {
+
+                if (
+                    !event.target.closest(
+                        ".currency-wrapper"
+                    )
+                ) {
+
+                    currencyResults.style.display =
+                        "none";
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           11. ADD EXPENSE
+           ========================================================= */
+
+        function addExpense() {
+
+
+            /* =====================================================
+               GET FORM VALUES
+               ===================================================== */
+
+            const name =
+                document
+                    .getElementById("expenseName")
+                    .value
+                    .trim();
+
+
+            const category =
+                document
+                    .getElementById("expenseCategory")
+                    .value;
+
+
+            const customCategory =
+                document
+                    .getElementById("customCategory")
+                    .value
+                    .trim();
+
+
+            const amount =
+                parseFloat(
+                    document
+                        .getElementById("amount")
+                        .value
+                );
+
+
+            const date =
+                document
+                    .getElementById("expenseDate")
+                    .value;
+
+
+            const expenseType =
+                document
+                    .getElementById("expenseType")
+                    .value;
+
+
+            const paymentStatus =
+                document
+                    .getElementById("paymentStatus")
+                    .value;
+
+
+            const paymentMethod =
+                document
+                    .getElementById("paymentMethod")
+                    .value;
+
+
+            const customPayment =
+                document
+                    .getElementById("customPayment")
+                    .value
+                    .trim();
+
+
+            const description =
+                document
+                    .getElementById("description")
+                    .value
+                    .trim();
+
+
+            const currencyCode =
+                selectedCurrency.value;
+
+
+            /* =====================================================
+               VALIDATION
+               ===================================================== */
+
+            if (!name) {
+
+                showError(
+                    "Please enter the expense name."
+                );
+
+                return;
+            }
+
+
+            if (!category) {
+
+                showError(
+                    "Please select an expense category."
+                );
+
+                return;
+            }
+
+
+            /*
+                Custom category is required
+                when Other is selected.
+            */
+
+            if (
+                category === "Other Expense" &&
+                !customCategory
+            ) {
+
+                showError(
+                    "Please enter your custom expense category."
+                );
+
+                return;
+            }
+
+
+            /*
+                Amount must be numeric and greater than zero.
+            */
+
+            if (
+                isNaN(amount) ||
+                amount <= 0
+            ) {
+
+                showError(
+                    "Please enter a valid numeric amount greater than 0."
+                );
+
+                return;
+            }
+
+
+            if (!currencyCode) {
+
+                showError(
+                    "Please select a currency."
+                );
+
+                return;
+            }
+
+
+            if (!date) {
+
+                showError(
+                    "Please select the expense date."
+                );
+
+                return;
+            }
+
+
+            if (!expenseType) {
+
+                showError(
+                    "Please select the expense type."
+                );
+
+                return;
+            }
+
+
+            if (!paymentStatus) {
+
+                showError(
+                    "Please select payment status."
+                );
+
+                return;
+            }
+
+
+            if (!paymentMethod) {
+
+                showError(
+                    "Please select payment method."
+                );
+
+                return;
+            }
+
+
+            /*
+                Custom payment method is required
+                when Other is selected.
+            */
+
+            if (
+                paymentMethod === "Other" &&
+                !customPayment
+            ) {
+
+                showError(
+                    "Please enter your custom payment method."
+                );
+
+                return;
+            }
+
+
+            if (!description) {
+
+                showError(
+                    "Please enter a description."
+                );
+
+                return;
+            }
+
+
+            /* =====================================================
+               FIND CURRENCY
+               ===================================================== */
+
+            const currency =
+                currencies.find(
+                    function(item) {
+
+                        return (
+                            item.code ===
+                            currencyCode
+                        );
+
+                    }
+                );
+
+
+            /* =====================================================
+               FINAL CATEGORY
+               ===================================================== */
+
+            let finalCategory =
+                category;
+
+
+            if (
+                category === "Other Expense"
+            ) {
+
+                finalCategory =
+                    customCategory;
+
+            }
+
+
+            /* =====================================================
+               FINAL PAYMENT METHOD
+               ===================================================== */
+
+            let finalPaymentMethod =
+                paymentMethod;
+
+
+            if (
+                paymentMethod === "Other"
+            ) {
+
+                finalPaymentMethod =
+                    customPayment;
+
+            }
+
+
+            /* =====================================================
+               CREATE EXPENSE OBJECT
+               ===================================================== */
+
+            const expense = {
+
+                id: editingExpenseId ||
+                    Date.now(),
+
+                name: name,
+
+                category: finalCategory,
+
+                amount: amount,
+
+                currency: currency,
+
+                date: date,
+
+                description: description,
+
+                expenseType: expenseType,
+
+                paymentStatus: paymentStatus,
+
+                paymentMethod:
+                    finalPaymentMethod
+
+            };
+
+
+            /* =====================================================
+               EDIT EXISTING EXPENSE
+               ===================================================== */
+
+            if (editingExpenseId) {
+
+                expenses =
+                    expenses.map(
+                        function(item) {
+
+                            if (
+                                item.id ===
+                                editingExpenseId
+                            ) {
+
+                                return expense;
+
+                            }
+
+                            return item;
+
+                        }
+                    );
+
+
+                editingExpenseId = null;
+
+
+                showSuccess(
+                    "Expense successfully updated."
+                );
+
+            }
+
+
+            /* =====================================================
+               ADD NEW EXPENSE
+               ===================================================== */
+
+            else {
+
+                expenses.push(expense);
+
+                showSuccess(
+                    "Expense successfully added."
+                );
+
+            }
+
+
+            /* =====================================================
+               UPDATE SCREEN
+               ===================================================== */
+
+            renderExpenses();
+
+            resetForm();
+
+        }
+
+
+        /* =========================================================
+           12. DISPLAY EXPENSES
+           ========================================================= */
+
+        function renderExpenses() {
+
+            const list =
+                document.getElementById(
+                    "expenseList"
+                );
+
+
+            list.innerHTML = "";
+
+
+            /*
+                If there are no expenses,
+                show empty message.
+            */
+
+            if (expenses.length === 0) {
+
+                list.innerHTML = `
+
+                    <div class="empty-message">
+
+                        No expenses added yet.
+                        Add your first project expense above.
+
+                    </div>
+
+                `;
+
+                updateTotal();
+
+                updateCount();
+
+                return;
+            }
+
+
+            /*
+                Create one card for every expense.
+            */
+
+            expenses.forEach(
+                function(expense) {
+
+                    const card =
+                        document.createElement(
+                            "div"
+                        );
+
+                    card.className =
+                        "expense-card";
+
+
+                    card.innerHTML = `
+
+                        <div class="expense-top">
+
+                            <div>
+
+                                <div class="expense-name">
+
+                                    ${escapeHTML(
+                                        expense.name
+                                    )}
+
+                                </div>
+
+                                <span class="expense-category">
+
+                                    ${escapeHTML(
+                                        expense.category
+                                    )}
+
+                                </span>
+
+                            </div>
+
+
+                            <div class="expense-amount">
+
+                                ${expense.currency.symbol}
+
+                                ${formatNumber(
+                                    expense.amount
+                                )}
+
+                                ${expense.currency.code}
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="expense-details">
+
+
+                            <div class="detail-item">
+
+                                <strong>
+                                    Date
+                                </strong>
+
+                                <span>
+                                    ${formatDate(
+                                        expense.date
+                                    )}
+                                </span>
+
+                            </div>
+
+
+                            <div class="detail-item">
+
+                                <strong>
+                                    Expense Type
+                                </strong>
+
+                                <span>
+                                    ${escapeHTML(
+                                        expense.expenseType
+                                    )}
+                                </span>
+
+                            </div>
+
+
+                            <div class="detail-item">
+
+                                <strong>
+                                    Payment Status
+                                </strong>
+
+                                <span>
+                                    ${escapeHTML(
+                                        expense.paymentStatus
+                                    )}
+                                </span>
+
+                            </div>
+
+
+                            <div class="detail-item">
+
+                                <strong>
+                                    Payment Method
+                                </strong>
+
+                                <span>
+                                    ${escapeHTML(
+                                        expense.paymentMethod
+                                    )}
+                                </span>
+
+                            </div>
+
+
+                        </div>
+
+
+                        <div class="expense-description">
+
+                            <strong>
+                                Description:
+                            </strong>
+
+                            ${escapeHTML(
+                                expense.description
+                            )}
+
+                        </div>
+
+
+                        <div class="expense-actions">
+
+
+                            <button
+                                class="btn btn-edit small-btn"
+                                onclick="editExpense(${expense.id})"
+                            >
+                                Edit
+                            </button>
+
+
+                            <button
+                                class="btn btn-danger small-btn"
+                                onclick="removeExpense(${expense.id})"
+                            >
+                                Remove
+                            </button>
+
+
+                        </div>
+
+                    `;
+
+
+                    list.appendChild(card);
+
+                }
+            );
+
+
+            updateTotal();
+
+            updateCount();
+
+        }
+
+
+        /* =========================================================
+           13. REMOVE EXPENSE
+           ========================================================= */
+
+        function removeExpense(id) {
+
+            /*
+                Remove the selected expense.
+            */
+
+            expenses =
+                expenses.filter(
+                    function(expense) {
+
+                        return expense.id !== id;
+
+                    }
+                );
+
+
+            /*
+                Refresh the screen.
+            */
+
+            renderExpenses();
+
+        }
+
+
+        /* =========================================================
+           14. EDIT EXPENSE
+           ========================================================= */
+
+        function editExpense(id) {
+
+            const expense =
+                expenses.find(
+                    function(item) {
+
+                        return item.id === id;
+
+                    }
+                );
+
+
+            if (!expense) {
+
+                return;
+
+            }
+
+
+            /*
+                Save which expense is being edited.
+            */
+
+            editingExpenseId = id;
+
+
+            /*
+                Put old values back into the form.
+            */
+
+            document
+                .getElementById("expenseName")
+                .value =
+                expense.name;
+
+
+            document
+                .getElementById("expenseDate")
+                .value =
+                expense.date;
+
+
+            document
+                .getElementById("expenseType")
+                .value =
+                expense.expenseType;
+
+
+            document
+                .getElementById("paymentStatus")
+                .value =
+                expense.paymentStatus;
+
+
+            document
+                .getElementById("description")
+                .value =
+                expense.description;
+
+
+            document
+                .getElementById("amount")
+                .value =
+                expense.amount;
+
+
+            /*
+                Select currency.
+            */
+
+            selectCurrency(
+                expense.currency
+            );
+
+
+            /*
+                Find the category option.
+            */
+
+            const categorySelect =
+                document.getElementById(
+                    "expenseCategory"
+                );
+
+
+            const optionExists =
+                Array.from(
+                    categorySelect.options
+                ).some(
+                    function(option) {
+
+                        return (
+                            option.value ===
+                            expense.category
+                        );
+
+                    }
+                );
+
+
+            if (optionExists) {
+
+                categorySelect.value =
+                    expense.category;
+
+            } else {
+
+                categorySelect.value =
+                    "Other Expense";
+
+                document
+                    .getElementById(
+                        "customCategoryBox"
+                    )
+                    .style.display =
+                    "block";
+
+                document
+                    .getElementById(
+                        "customCategory"
+                    )
+                    .value =
+                    expense.category;
+
+            }
+
+
+            /*
+                Scroll to the form.
+            */
+
+            document
+                .querySelector(".form-card")
+                .scrollIntoView({
+                    behavior: "smooth"
+                });
+
+        }
+
+
+        /* =========================================================
+           15. UPDATE TOTAL
+           =========================================================
+
+           Different currencies are kept separately.
+
+           Example:
+
+           INR → ₹80,000
+           USD → $1,000
+
+           They are NOT incorrectly added together.
+        */
+
+        function updateTotal() {
+
+            const totalList =
+                document.getElementById(
+                    "totalList"
+                );
+
+
+            const totals = {};
+
+
+            expenses.forEach(
+                function(expense) {
+
+                    const code =
+                        expense.currency.code;
+
+
+                    if (!totals[code]) {
+
+                        totals[code] = {
+
+                            symbol:
+                                expense.currency.symbol,
+
+                            amount: 0
+
+                        };
+
+                    }
+
+
+                    totals[code].amount +=
+                        expense.amount;
+
+                }
+            );
+
+
+            /*
+                If there are no expenses.
+            */
+
+            if (
+                Object.keys(totals).length === 0
+            ) {
+
+                totalList.innerHTML = `
+
+                    <div class="total-item">
+
+                        <small>
+                            Total
+                        </small>
+
+                        <strong>
+                            —
+                        </strong>
+
+                    </div>
+
+                `;
+
+                return;
+            }
+
+
+            /*
+                Create currency-wise total cards.
+            */
+
+            totalList.innerHTML = "";
+
+
+            Object.keys(totals)
+                .forEach(
+                    function(code) {
+
+                        const item =
+                            document.createElement(
+                                "div"
+                            );
+
+                        item.className =
+                            "total-item";
+
+
+                        item.innerHTML = `
+
+                            <small>
+                                ${code}
+                            </small>
+
+                            <strong>
+
+                                ${totals[code].symbol}
+
+                                ${formatNumber(
+                                    totals[code].amount
+                                )}
+
+                                ${code}
+
+                            </strong>
+
+                        `;
+
+
+                        totalList.appendChild(item);
+
+                    }
+                );
+
+        }
+
+
+        /* =========================================================
+           16. UPDATE EXPENSE COUNT
+           ========================================================= */
+
+        function updateCount() {
+
+            const count =
+                document.getElementById(
+                    "expenseCount"
+                );
+
+
+            count.textContent =
+                `${expenses.length} ${
+                    expenses.length === 1
+                    ? "Expense"
+                    : "Expenses"
+                }`;
+
+        }
+
+
+        /* =========================================================
+           17. SUCCESS MESSAGE
+           ========================================================= */
+
+        function showSuccess(message) {
+
+            const box =
+                document.getElementById(
+                    "successMessage"
+                );
+
+
+            box.textContent =
+                "✓ " + message;
+
+
+            box.style.display =
+                "block";
+
+
+            /*
+                Hide message after 3 seconds.
+            */
+
+            setTimeout(
+                function() {
+
+                    box.style.display =
+                        "none";
+
+                },
+                3000
+            );
+
+        }
+
+
+        /* =========================================================
+           18. ERROR MESSAGE
+           ========================================================= */
+
+        function showError(message) {
+
+            const box =
+                document.getElementById(
+                    "errorMessage"
+                );
+
+
+            box.textContent =
+                "⚠ " + message;
+
+
+            box.style.display =
+                "block";
+
+
+            /*
+                Hide error after 4 seconds.
+            */
+
+            setTimeout(
+                function() {
+
+                    box.style.display =
+                        "none";
+
+                },
+                4000
+            );
+
+        }
+
+
+        /* =========================================================
+           19. RESET FORM
+           ========================================================= */
+
+        function resetForm() {
+
+            /*
+                Clear all input values.
+            */
+
+            document
+                .getElementById("expenseName")
+                .value = "";
+
+
+            document
+                .getElementById("expenseCategory")
+                .value = "";
+
+
+            document
+                .getElementById("customCategory")
+                .value = "";
+
+
+            document
+                .getElementById("customCategoryBox")
+                .style.display =
+                "none";
+
+
+            document
+                .getElementById("amount")
+                .value = "";
+
+
+            document
+                .getElementById("expenseDate")
+                .value = "";
+
+
+            document
+                .getElementById("expenseType")
+                .value = "";
+
+
+            document
+                .getElementById("paymentStatus")
+                .value = "";
+
+
+            document
+                .getElementById("paymentMethod")
+                .value = "";
+
+
+            document
+                .getElementById("customPayment")
+                .value = "";
+
+
+            document
+                .getElementById("customPaymentBox")
+                .style.display =
+                "none";
+
+
+            document
+                .getElementById("description")
+                .value = "";
+
+
+            /*
+                Reset currency.
+            */
+
+            currencySearch.value = "";
+
+            selectedCurrency.value = "";
+
+            currencySymbol.textContent = "—";
+
+
+            /*
+                Remove category active style.
+            */
+
+            document
+                .querySelectorAll(".category-card")
+                .forEach(
+                    function(card) {
+
+                        card.classList.remove(
+                            "active"
+                        );
+
+                    }
+                );
+
+
+            /*
+                Clear editing mode.
+            */
+
+            editingExpenseId = null;
+
+        }
+
+
+        /* =========================================================
+           20. FORMAT NUMBER
+           ========================================================= */
+
+        function formatNumber(number) {
+
+            return new Intl.NumberFormat(
+                "en-IN",
+                {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                }
+            ).format(number);
+
+        }
+
+
+        /* =========================================================
+           21. FORMAT DATE
+           ========================================================= */
+
+        function formatDate(date) {
+
+            const d =
+                new Date(date);
+
+
+            return d.toLocaleDateString(
+                "en-GB",
+                {
+                    day: "2-digit",
+                    month: "short",
+                    year: "numeric"
+                }
+            );
+
+        }
+
+
+        /* =========================================================
+           22. SAFE TEXT FUNCTION
+           =========================================================
+
+           This prevents user-entered text from
+           being treated as HTML code.
+        */
+
+        function escapeHTML(text) {
+
+            const div =
+                document.createElement(
+                    "div"
+                );
+
+            div.textContent = text;
+
+            return div.innerHTML;
+
+        }
+
+
+        /* =========================================================
+           23. INITIAL PAGE SETUP
+           ========================================================= */
+
+        updateCount();
+
+        updateTotal();
+
+
+    </script>
+
+
+</body>
+
+</html>

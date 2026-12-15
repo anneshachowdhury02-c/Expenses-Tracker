@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- This tells the browser to use English characters -->
+    <meta charset="UTF-8">
+
+    <!-- This makes the page work on mobile and computer -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Browser tab name -->
+    <title>Login - Project Management System</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        /* =========================================
+           BASIC SETTINGS
+        ========================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            min-height: 100vh;
+
+            background:
+                radial-gradient(
+                    circle at 10% 10%,
+                    rgba(255, 117, 170, 0.55),
+                    transparent 28%
+                ),
+
+                radial-gradient(
+                    circle at 90% 15%,
+                    rgba(80, 210, 255, 0.45),
+                    transparent 30%
+                ),
+
+                radial-gradient(
+                    circle at 85% 90%,
+                    rgba(190, 100, 255, 0.45),
+                    transparent 30%
+                ),
+
+                linear-gradient(
+                    135deg,
+                    #5146d8,
+                    #7437bd,
+                    #c03ba8
+                );
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 25px;
+            overflow-x: hidden;
+        }
+
+
+        /* =========================================
+           BACKGROUND CIRCLES
+        ========================================= */
+
+        .circle {
+            position: fixed;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            pointer-events: none;
+        }
+
+        .circle-one {
+            width: 300px;
+            height: 300px;
+            left: -120px;
+            top: -100px;
+        }
+
+        .circle-two {
+            width: 260px;
+            height: 260px;
+            right: -100px;
+            bottom: -90px;
+        }
+
+        .circle-three {
+            width: 90px;
+            height: 90px;
+            right: 18%;
+            top: 12%;
+        }
+
+
+        /* =========================================
+           MAIN LOGIN CARD
+        ========================================= */
+
+        .login-card {
+            width: 100%;
+            max-width: 1050px;
+            min-height: 620px;
+
+            background: white;
+
+            border-radius: 30px;
+            overflow: hidden;
+
+            box-shadow:
+                0 30px 70px rgba(20, 10, 60, 0.30);
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+
+            position: relative;
+            z-index: 2;
+        }
+
+
+        /* =========================================
+           LEFT SIDE
+        ========================================= */
+
+        .left-section {
+            padding: 55px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #ffffff,
+                    #f7f5ff
+                );
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+
+        /* =========================================
+           APPLICATION BADGE
+        ========================================= */
+
+        .app-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+
+            width: fit-content;
+
+            padding: 8px 15px;
+
+            border-radius: 30px;
+
+            background: #eeeaff;
+            color: #6049d3;
+
+            font-size: 11px;
+            font-weight: 700;
+
+            letter-spacing: 1px;
+
+            margin-bottom: 20px;
+        }
+
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+
+            border-radius: 50%;
+
+            background: #6954df;
+
+            box-shadow:
+                0 0 0 5px rgba(105, 84, 223, 0.12);
+        }
+
+
+        /* =========================================
+           LEFT HEADING
+        ========================================= */
+
+        .left-section h1 {
+            font-size: 38px;
+            line-height: 1.2;
+
+            color: #292747;
+
+            font-weight: 800;
+
+            margin-bottom: 15px;
+        }
+
+        .gradient-text {
+            background:
+                linear-gradient(
+                    135deg,
+                    #584fe0,
+                    #9a3de1,
+                    #dc429e
+                );
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .left-description {
+            color: #77778c;
+
+            font-size: 13px;
+            line-height: 1.8;
+
+            max-width: 450px;
+
+            margin-bottom: 25px;
+        }
+
+
+        /* =========================================
+           INFORMATION BOX
+        ========================================= */
+
+        .info-box {
+            padding: 17px;
+
+            border-radius: 15px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f4f2ff,
+                    #fff4fb
+                );
+
+            border: 1px solid #e7e1ff;
+
+            color: #66647b;
+
+            font-size: 12px;
+            line-height: 1.7;
+
+            max-width: 450px;
+        }
+
+        .info-box strong {
+            color: #5544bb;
+        }
+
+
+        /* =========================================
+           RIGHT SIDE
+        ========================================= */
+
+        .right-section {
+            padding: 55px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #6258e8,
+                    #713bc4,
+                    #c13caf
+                );
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            position: relative;
+            overflow: hidden;
+        }
+
+
+        /* Decorative circle */
+
+        .right-section::before {
+            content: "";
+
+            position: absolute;
+
+            width: 330px;
+            height: 330px;
+
+            border-radius: 50%;
+
+            border: 1px solid rgba(255, 255, 255, 0.18);
+
+            right: -130px;
+            top: -130px;
+        }
+
+        .right-section::after {
+            content: "";
+
+            position: absolute;
+
+            width: 230px;
+            height: 230px;
+
+            border-radius: 50%;
+
+            border: 1px solid rgba(255, 255, 255, 0.15);
+
+            left: -100px;
+            bottom: -90px;
+        }
+
+
+        /* =========================================
+           LOGIN FORM BOX
+        ========================================= */
+
+        .login-box {
+            width: 100%;
+            max-width: 390px;
+
+            position: relative;
+            z-index: 2;
+        }
+
+
+        /* =========================================
+           LOGIN HEADING
+        ========================================= */
+
+        .login-box h2 {
+            color: white;
+
+            font-size: 28px;
+            font-weight: 800;
+
+            text-align: center;
+
+            margin-bottom: 8px;
+        }
+
+        .login-subtitle {
+            text-align: center;
+
+            color: rgba(255, 255, 255, 0.82);
+
+            font-size: 12px;
+            line-height: 1.7;
+
+            margin-bottom: 25px;
+        }
+
+
+        /* =========================================
+           FORM LABEL
+        ========================================= */
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+
+            color: white;
+
+            font-size: 12px;
+            font-weight: 600;
+
+            margin-bottom: 8px;
+        }
+
+        .required {
+            color: #ffd0df;
+        }
+
+
+        /* =========================================
+           INPUT BOX
+           Plain input box without icons
+        ========================================= */
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        input {
+            width: 100%;
+            height: 50px;
+
+            border: 2px solid transparent;
+
+            border-radius: 13px;
+
+            outline: none;
+
+            padding: 0 15px;
+
+            font-family: "Poppins", sans-serif;
+
+            font-size: 13px;
+
+            color: #333;
+
+            background: white;
+
+            transition: 0.3s;
+        }
+
+        input::placeholder {
+            color: #a7a6b5;
+        }
+
+        input:focus {
+            border-color: #ffb5df;
+
+            box-shadow:
+                0 0 0 4px rgba(255, 255, 255, 0.12);
+        }
+
+
+        /* =========================================
+           SHOW / HIDE PASSWORD BUTTON
+        ========================================= */
+
+        .show-password {
+            position: absolute;
+
+            right: 13px;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            border: none;
+
+            background: transparent;
+
+            cursor: pointer;
+
+            font-family: "Poppins", sans-serif;
+
+            font-size: 11px;
+            font-weight: 600;
+
+            color: #777;
+
+            padding: 5px;
+        }
+
+
+        /* =========================================
+           REMEMBER + FORGOT PASSWORD
+        ========================================= */
+
+        .options {
+            display: flex;
+
+            justify-content: space-between;
+            align-items: center;
+
+            margin-top: 4px;
+            margin-bottom: 22px;
+
+            gap: 10px;
+        }
+
+        .remember {
+            display: flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            color: rgba(255, 255, 255, 0.88);
+
+            font-size: 11px;
+
+            cursor: pointer;
+        }
+
+        .remember input {
+            width: 15px;
+            height: 15px;
+
+            padding: 0;
+
+            accent-color: #ffffff;
+
+            cursor: pointer;
+        }
+
+        .forgot-password {
+            color: white;
+
+            font-size: 11px;
+
+            font-weight: 600;
+
+            text-decoration: none;
+
+            cursor: pointer;
+        }
+
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+
+
+        /* =========================================
+           LOGIN BUTTON
+        ========================================= */
+
+        .login-button {
+            width: 100%;
+            height: 52px;
+
+            border: none;
+
+            border-radius: 14px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ffffff,
+                    #f1edff
+                );
+
+            color: #5a45c4;
+
+            font-family: "Poppins", sans-serif;
+
+            font-size: 14px;
+            font-weight: 800;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 6px 0 #c9c0ed,
+                0 12px 25px rgba(20, 10, 60, 0.18);
+
+            transition: 0.15s;
+        }
+
+        .login-button:active {
+            transform: translateY(5px);
+
+            box-shadow:
+                0 1px 0 #c9c0ed;
+        }
+
+
+        /* =========================================
+           SIGN UP AREA
+        ========================================= */
+
+        .signup-area {
+            text-align: center;
+
+            margin-top: 23px;
+
+            color: rgba(255, 255, 255, 0.78);
+
+            font-size: 11px;
+        }
+
+        .signup-link {
+            color: white;
+
+            font-weight: 700;
+
+            text-decoration: none;
+
+            cursor: pointer;
+
+            margin-left: 4px;
+        }
+
+        .signup-link:hover {
+            text-decoration: underline;
+        }
+
+
+        /* =========================================
+           MESSAGE BOX
+        ========================================= */
+
+        .message {
+            display: none;
+
+            margin-top: 15px;
+
+            padding: 12px 14px;
+
+            border-radius: 11px;
+
+            font-size: 11px;
+
+            font-weight: 600;
+
+            text-align: center;
+
+            line-height: 1.5;
+        }
+
+        .error-message {
+            background: #fff0f3;
+
+            color: #d93658;
+
+            border: 1px solid #ffc3d0;
+        }
+
+        .success-message {
+            background: #e9fff4;
+
+            color: #147b49;
+
+            border: 1px solid #b4efd0;
+        }
+
+
+        /* =========================================
+           BACK TO LANDING
+        ========================================= */
+
+        .back-link {
+            display: block;
+
+            text-align: center;
+
+            margin-top: 18px;
+
+            color: rgba(255, 255, 255, 0.72);
+
+            font-size: 10px;
+
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: white;
+        }
+
+
+        /* =========================================
+           MOBILE DESIGN
+        ========================================= */
+
+        @media (max-width: 850px) {
+
+            .login-card {
+                grid-template-columns: 1fr;
+            }
+
+            .left-section {
+                padding: 40px 30px;
+            }
+
+            .right-section {
+                padding: 45px 30px;
+            }
+        }
+
+
+        @media (max-width: 550px) {
+
+            body {
+                padding: 12px;
+            }
+
+            .login-card {
+                border-radius: 22px;
+            }
+
+            .left-section {
+                padding: 32px 22px;
+            }
+
+            .right-section {
+                padding: 35px 20px;
+            }
+
+            .left-section h1 {
+                font-size: 30px;
+            }
+
+            .options {
+                align-items: flex-start;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- Background decoration -->
+
+    <div class="circle circle-one"></div>
+    <div class="circle circle-two"></div>
+    <div class="circle circle-three"></div>
+
+
+    <!-- Main login card -->
+
+    <div class="login-card">
+
+
+        <!-- Left information section -->
+
+        <section class="left-section">
+
+            <!-- Application name -->
+
+            <div class="app-badge">
+
+                <span class="badge-dot"></span>
+
+                PROJECT MANAGEMENT SYSTEM
+
+            </div>
+
+
+            <!-- Main heading -->
+
+            <h1>
+
+                Welcome
+
+                <span class="gradient-text">
+                    Back!
+                </span>
+
+            </h1>
+
+
+            <!-- Introduction -->
+
+            <p class="left-description">
+
+                Login to your Project Management System account
+                and continue managing your projects in one simple
+                and organized workspace.
+
+            </p>
+
+
+            <!-- Information box -->
+
+            <div class="info-box">
+
+                <strong>Login Information</strong>
+
+                <br>
+
+                Enter your registered email address and password
+                in the fields provided.
+
+                <br><br>
+
+                <strong>Note:</strong>
+
+                This version is a front-end demonstration.
+                There is no database or permanent authentication.
+
+            </div>
+
+        </section>
+
+
+        <!-- Right login section -->
+
+        <section class="right-section">
+
+            <div class="login-box">
+
+
+                <!-- Login heading -->
+
+                <h2>
+                    Login
+                </h2>
+
+                <p class="login-subtitle">
+                    Enter your details to continue
+                </p>
+
+
+                <!-- EMAIL FIELD -->
+
+                <div class="form-group">
+
+                    <label for="email">
+
+                        Email Address
+
+                        <span class="required">*</span>
+
+                    </label>
+
+
+                    <div class="input-wrapper">
+
+                        <!-- Plain input box -->
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Example: yourname@email.com"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- PASSWORD FIELD -->
+
+                <div class="form-group">
+
+                    <label for="password">
+
+                        Password
+
+                        <span class="required">*</span>
+
+                    </label>
+
+
+                    <div class="input-wrapper">
+
+                        <!-- Plain input box -->
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter your password"
+                        >
+
+
+                        <!-- Text based show password button -->
+
+                        <button
+                            type="button"
+                            class="show-password"
+                            onclick="togglePassword()"
+                            id="passwordButton"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- REMEMBER ME + FORGOT PASSWORD -->
+
+                <div class="options">
+
+                    <label class="remember">
+
+                        <input
+                            type="checkbox"
+                            id="rememberMe"
+                        >
+
+                        Remember Me
+
+                    </label>
+
+
+                    <!-- Forgot password is only UI -->
+
+                    <a
+                        href="javascript:void(0)"
+                        class="forgot-password"
+                        onclick="forgotPassword()"
+                    >
+                        Forgot Password?
+                    </a>
+
+                </div>
+
+
+                <!-- LOGIN BUTTON -->
+
+                <button
+                    type="button"
+                    class="login-button"
+                    onclick="loginUser()"
+                >
+                    Login
+                </button>
+
+
+                <!-- ERROR MESSAGE -->
+
+                <div
+                    id="errorMessage"
+                    class="message error-message"
+                ></div>
+
+
+                <!-- SUCCESS MESSAGE -->
+
+                <div
+                    id="successMessage"
+                    class="message success-message"
+                ></div>
+
+
+                <!-- SIGN UP NAVIGATION -->
+
+                <div class="signup-area">
+
+                    Don't have an account?
+
+                    <a
+                        href="signup.html"
+                        class="signup-link"
+                    >
+                        Sign Up
+                    </a>
+
+                </div>
+
+
+                <!-- Back to landing page -->
+
+                <a
+                    href="landing-page.html"
+                    class="back-link"
+                >
+                    Back to Landing Page
+                </a>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+
+        /* =========================================
+           LOGIN FUNCTION
+        ========================================= */
+
+        function loginUser() {
+
+            // Get the email entered by the user
+
+            const email =
+                document.getElementById("email").value.trim();
+
+
+            // Get the password entered by the user
+
+            const password =
+                document.getElementById("password").value;
+
+
+            // Get the Remember Me checkbox
+
+            const rememberMe =
+                document.getElementById("rememberMe").checked;
+
+
+            // Get the message boxes
+
+            const errorMessage =
+                document.getElementById("errorMessage");
+
+            const successMessage =
+                document.getElementById("successMessage");
+
+
+            // Hide old messages
+
+            errorMessage.style.display = "none";
+
+            successMessage.style.display = "none";
+
+
+            // Check empty email
+
+            if (email === "") {
+
+                showError(
+                    "Please enter your email address."
+                );
+
+                return;
+            }
+
+
+            // Check email format
+
+            const emailPattern =
+                /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+
+            if (!emailPattern.test(email)) {
+
+                showError(
+                    "Please enter a valid email address."
+                );
+
+                return;
+            }
+
+
+            // Check empty password
+
+            if (password === "") {
+
+                showError(
+                    "Please enter your password."
+                );
+
+                return;
+            }
+
+
+            // Check password length
+
+            if (password.length < 6) {
+
+                showError(
+                    "Password must contain at least 6 characters."
+                );
+
+                return;
+            }
+
+
+            // Remember Me demo
+
+            if (rememberMe) {
+
+                // Save only the email
+
+                localStorage.setItem(
+                    "rememberedEmail",
+                    email
+                );
+
+            } else {
+
+                // Remove saved email
+
+                localStorage.removeItem(
+                    "rememberedEmail"
+                );
+            }
+
+
+            // Login success
+
+            successMessage.innerHTML =
+                "Login successful! Opening New Project...";
+
+            successMessage.style.display = "block";
+
+
+            // Open New Project page
+
+            setTimeout(function () {
+
+                window.location.href =
+                    "new-project.html";
+
+            }, 1000);
+
+        }
+
+
+        /* =========================================
+           SHOW ERROR MESSAGE
+        ========================================= */
+
+        function showError(message) {
+
+            // Get the error message box
+
+            const errorMessage =
+                document.getElementById("errorMessage");
+
+
+            // Put the message inside the box
+
+            errorMessage.innerHTML =
+                message;
+
+
+            // Show the message
+
+            errorMessage.style.display =
+                "block";
+        }
+
+
+        /* =========================================
+           SHOW / HIDE PASSWORD
+        ========================================= */
+
+        function togglePassword() {
+
+            // Get password input
+
+            const password =
+                document.getElementById("password");
+
+
+            // Get the Show / Hide button
+
+            const button =
+                document.getElementById("passwordButton");
+
+
+            // Check current password type
+
+            if (password.type === "password") {
+
+                // Show password
+
+                password.type = "text";
+
+                button.innerHTML = "Hide";
+
+            } else {
+
+                // Hide password
+
+                password.type = "password";
+
+                button.innerHTML = "Show";
+            }
+        }
+
+
+        /* =========================================
+           FORGOT PASSWORD
+        ========================================= */
+
+        function forgotPassword() {
+
+            // This is only a front-end interface
+
+            alert(
+                "Forgot Password interface is available. Permanent password recovery requires a backend/database."
+            );
+        }
+
+
+        /* =========================================
+           LOAD REMEMBERED EMAIL
+        ========================================= */
+
+        window.onload = function () {
+
+            // Get saved email
+
+            const savedEmail =
+                localStorage.getItem("rememberedEmail");
+
+
+            // If email was saved, show it
+
+            if (savedEmail) {
+
+                document.getElementById("email").value =
+                    savedEmail;
+
+                document.getElementById("rememberMe").checked =
+                    true;
+            }
+        };
+
+    </script>
+
+</body>
+
+</html>
