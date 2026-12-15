@@ -34,3 +34,5 @@ Because EXPENOMICS follows a zero-dependency architecture, no build tools, serve
    ```bash
    git clone [https://github.com/](https://github.com/)<your-username>/Expenomics.git
 https://expenomics.vercel.app/
+
+https://github.com/SubhamitaMitra15/Expenomics.git
