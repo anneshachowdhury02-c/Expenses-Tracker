@@ -33,5 +33,6 @@ Because EXPENOMICS follows a zero-dependency architecture, no build tools, serve
 1. **Clone the repository:**
    ```bash
    git clone [https://github.com/](https://github.com/)<your-username>/Expenomics.git
-https://expenomics.vercel.app/
+
+https://expenses-tracker-tqtc.vercel.app/
 
